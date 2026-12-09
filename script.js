@@ -217,6 +217,10 @@ function updateDashboard() {
 // localStorage - persistence data
 function saveTransactions() {
     const serializedTransactions = JSON.stringify(transactions)
+
+    // store saved serialized data
+    localStorage.setItem("transactions", serializedTransactions)
+    
 }
 
 // submit adding a transaction form
