@@ -1,3 +1,6 @@
+// initialize app
+loadTransactions()
+
 // create transactions - array
 let transactions = []
 
