@@ -214,6 +214,11 @@ function updateDashboard() {
     animateSummary(balanceSummary, calculateBalance())
 }
 
+// localStorage - persistence data
+function saveTransactions() {
+    const serializedTransactions = JSON.stringify(transactions)
+}
+
 // submit adding a transaction form
 const form = document.querySelector("#add-transaction-form")
 const merchantInput = document.querySelector("#merchant")
@@ -223,6 +228,7 @@ const categoryInput = document.querySelector("#category-dropdown")
 const accountInput = document.querySelector("#account-dropdown")
 const notesInput = document.querySelector("#notes")
 const tagInput = document.querySelector("#tag")
+
 
 form.addEventListener("submit", function(e) {
     e.preventDefault()
