@@ -226,7 +226,11 @@ function saveTransactions() {
 // localStorage - retrieve data
 function loadTransactions() {
     const storedTransactions = localStorage.getItem("transactions")
-    
+
+    if (storedTransactions) {
+        transactions = JSON.parse(storedTransactions)
+    }
+
 }
 
 // submit adding a transaction form
