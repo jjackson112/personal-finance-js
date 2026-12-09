@@ -19,6 +19,7 @@ function addTransaction(transaction) {
 
     if (!exists) {
         transactions.push(transaction)
+        saveTransactions()
         return true
     }
 
@@ -214,12 +215,17 @@ function updateDashboard() {
     animateSummary(balanceSummary, calculateBalance())
 }
 
-// localStorage - persistence data
+// localStorage - save data
 function saveTransactions() {
     const serializedTransactions = JSON.stringify(transactions)
 
     // store saved serialized data
     localStorage.setItem("transactions", serializedTransactions)
+}
+
+// localStorage - retrieve data
+function loadTransactions() {
+    const storedTransactions = localStorage.getItem("transactions")
     
 }
 
