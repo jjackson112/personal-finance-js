@@ -229,9 +229,14 @@ function saveTransactions() {
 // localStorage - retrieve data
 function loadTransactions() {
     const storedTransactions = localStorage.getItem("transactions")
+    const storedNextId = localStorage.getItem("nextTransactionId")
 
     if (storedTransactions) {
         transactions = JSON.parse(storedTransactions)
+    }
+
+    if (storedNextId) {
+        nextTransactionId = Number(storedNextId)
     }
 }
 
