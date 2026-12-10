@@ -177,11 +177,12 @@ function displayTransactions(transactionsToDisplay) {
         deleteButton.textContent = "Delete"
 
         editButton.addEventListener("click", function() {
-            editTransaction()
+            editTransaction(transaction.id)
         })
 
         deleteButton.addEventListener("click", function() {
             deleteTransaction(transaction.id)
+            filterSortTransactionList()
         })
         
         if (transaction.type === "income") {
