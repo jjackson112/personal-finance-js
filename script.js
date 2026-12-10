@@ -244,7 +244,7 @@ function loadTransactions() {
         const highestId = Math.max(...transactionIds)
 
         // update (restore) global counter - highestID not nextTransactionId++
-        const nextTransactionId = highestId + 1
+        nextTransactionId = highestId + 1
     }
 }
 
