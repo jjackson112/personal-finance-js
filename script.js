@@ -1,6 +1,3 @@
-// initialize app
-loadTransactions()
-
 // create transactions - array
 let transactions = []
 
@@ -233,7 +230,6 @@ function loadTransactions() {
     if (storedTransactions) {
         transactions = JSON.parse(storedTransactions)
     }
-
 }
 
 // submit adding a transaction form
@@ -282,4 +278,9 @@ form.addEventListener("submit", function(e) {
     filterSortTransactionList()
     form.reset()
 })
+
+// initialize app on page reload
+    loadTransactions()
+    updateDashboard()
+    filterSortTransactionList()
 
