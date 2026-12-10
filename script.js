@@ -175,6 +175,14 @@ function displayTransactions(transactionsToDisplay) {
         transactionDate.textContent = transaction.date
         editButton.textContent = "Edit"
         deleteButton.textContent = "Delete"
+
+        editButton.addEventListener("click", function() {
+            editTransaction()
+        })
+
+        deleteButton.addEventListener("click", function() {
+            deleteTransaction(transaction.id)
+        })
         
         if (transaction.type === "income") {
             transactionAmount.classList.add("text-emerald-600")
