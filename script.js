@@ -221,6 +221,9 @@ function saveTransactions() {
 
     // store saved serialized data
     localStorage.setItem("transactions", serializedTransactions)
+
+    // save nextTransactionId separately - unique Ids
+    localStorage.setItem("nextTransactionId", nextTransactionId)
 }
 
 // localStorage - retrieve data
