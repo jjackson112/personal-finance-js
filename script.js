@@ -237,6 +237,12 @@ function loadTransactions() {
 
     if (storedNextId) {
         nextTransactionId = Number(storedNextId)
+    } else if (transactions.length > 0) {
+        const transactionIds = transactions.map(transaction => transaction.id)
+
+        // find highest Id with Math.max + spread operator
+        const highestId = Math.max(...transactionIds)
+
     }
 }
 
