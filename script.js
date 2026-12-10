@@ -155,6 +155,8 @@ function displayTransactions(transactionsToDisplay) {
         const transactionAmount = document.createElement("p")
         const category = document.createElement("p")
         const transactionDate = document.createElement("p")
+        const editButton = document.createElement("button")
+        const deleteButton = document.createElement("button")
 
         // use classList property to add, remove, or toggle CSS classes
         singleTransaction.classList.add(
@@ -171,6 +173,8 @@ function displayTransactions(transactionsToDisplay) {
         transactionAmount.textContent = formatTransactionAmount(transaction)
         category.textContent = transaction.category
         transactionDate.textContent = transaction.date
+        editButton.textContent = "Edit"
+        deleteButton.textContent = "Delete"
         
         if (transaction.type === "income") {
             transactionAmount.classList.add("text-emerald-600")
@@ -178,7 +182,7 @@ function displayTransactions(transactionsToDisplay) {
             transactionAmount.classList.add("text-red-600")
         }
 
-        singleTransaction.append(merchantName, transactionAmount, category, transactionDate)
+        singleTransaction.append(merchantName, transactionAmount, category, transactionDate, editButton, deleteButton)
         transactionList.append(singleTransaction)
 
         console.log(transaction)
