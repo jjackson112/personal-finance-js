@@ -4,6 +4,9 @@ let transactions = []
 // create a unique ID counter - track next available ID
 let nextTransactionId = 1
 
+// track editing state - null for creating a new transaction
+let editingTransactionId = null
+
 // currency format - object, not a function
 const currencyFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
