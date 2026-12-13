@@ -180,7 +180,7 @@ function displayTransactions(transactionsToDisplay) {
         deleteButton.textContent = "Delete"
 
         editButton.addEventListener("click", function() {
-            editTransaction(transaction.id)
+            editingTransactionId = transaction.id
 
             merchantInput.value = transaction.merchant
             dateInput.value = transaction.date
@@ -190,6 +190,8 @@ function displayTransactions(transactionsToDisplay) {
             accountInput.value = transaction.account
             notesInput.value = transaction.notes
             tagInput.value = transaction.tag
+
+            saveTransactions()
         })
 
         deleteButton.addEventListener("click", function() {
