@@ -35,7 +35,12 @@
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mt-8">
                 <section class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm" id="add-transaction">
                     <form class="flex flex-col gap-3" id="add-transaction-form">
-                        <h3 class="text-emerald-800 font-semibold text-lg m-4">Add Transaction</h3>
+                        <h3 
+                            class="text-emerald-800 font-semibold text-lg m-4"
+                            id="form-heading"
+                        >
+                            Add Transaction
+                        </h3>
                         
                         <label class="text-gray-500 font-medium" for="merchant">Merchant</label>
                         <input 
@@ -131,7 +136,7 @@
                         >
                         <button 
                             class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-4 rounded-full"
-                            id="add-btn" 
+                            id="submit-btn" 
                             type="submit"
                         >
                             Add Transaction

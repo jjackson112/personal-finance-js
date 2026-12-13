@@ -184,14 +184,15 @@ function displayTransactions(transactionsToDisplay) {
 
             merchantInput.value = transaction.merchant
             dateInput.value = transaction.date
-            amountInput.value = Number(transaction.amount)
-            typeInput.value = transaction.type
+            amountInput.value = transaction.amount
             categoryInput.value = transaction.category
             accountInput.value = transaction.account
             notesInput.value = transaction.notes
             tagInput.value = transaction.tag
 
-            saveTransactions()
+            formHeading.textContent = "Edit Transaction"
+            submitBtn.textContent = "Save Transaction"
+
         })
 
         deleteButton.addEventListener("click", function() {
@@ -284,6 +285,9 @@ const categoryInput = document.querySelector("#category-dropdown")
 const accountInput = document.querySelector("#account-dropdown")
 const notesInput = document.querySelector("#notes")
 const tagInput = document.querySelector("#tag")
+
+const formHeading = document.querySelector("#form-heading")
+const submitBtn = document.querySelector("#submit-btn")
 
 
 form.addEventListener("submit", function(e) {
