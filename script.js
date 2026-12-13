@@ -192,12 +192,15 @@ function displayTransactions(transactionsToDisplay) {
 
             formHeading.textContent = "Edit Transaction"
             submitBtn.textContent = "Save Transaction"
+            cancelEditBtn.classList.remove("hidden")
 
         })
 
         deleteButton.addEventListener("click", function() {
             deleteTransaction(transaction.id)
             filterSortTransactionList()
+            saveTransactions()
+            updateDashboard()
         })
         
         if (transaction.type === "income") {
@@ -288,7 +291,7 @@ const tagInput = document.querySelector("#tag")
 
 const formHeading = document.querySelector("#form-heading")
 const submitBtn = document.querySelector("#submit-btn")
-
+const cancelEditBtn = document.querySelector("#cancel-edit-btn")
 
 form.addEventListener("submit", function(e) {
     e.preventDefault()
