@@ -196,6 +196,15 @@ function displayTransactions(transactionsToDisplay) {
 
         })
 
+        // cancel edit btn event listener
+        cancelEditBtn.addEventListener("click", function() {
+            form.reset()
+            editingTransactionId = null
+            formHeading.textContent = "Add Transaction"
+            submitBtn.textContent = "Add Transaction"
+            cancelEditBtn.classList.add("hidden")
+        })
+
         deleteButton.addEventListener("click", function() {
             deleteTransaction(transaction.id)
             filterSortTransactionList()
