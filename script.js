@@ -181,6 +181,15 @@ function displayTransactions(transactionsToDisplay) {
 
         editButton.addEventListener("click", function() {
             editTransaction(transaction.id)
+
+            merchantInput.value = transaction.merchant
+            dateInput.value = transaction.date
+            amountInput.value = Number(transaction.amount)
+            typeInput.value = transaction.type
+            categoryInput.value = transaction.category
+            accountInput.value = transaction.account
+            notesInput.value = transaction.notes
+            tagInput.value = transaction.tag
         })
 
         deleteButton.addEventListener("click", function() {
