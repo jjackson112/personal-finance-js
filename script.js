@@ -318,7 +318,6 @@ form.addEventListener("submit", function(e) {
 
     // create new transaction object - use newly created variables
     const transaction = {
-        id: nextTransactionId++,
         merchant: merchant,
         date: date, 
         amount: amount,
@@ -332,7 +331,12 @@ form.addEventListener("submit", function(e) {
     // console.log(transaction)
     // console.log(nextTransactionId)
 
-    addTransaction(transaction)
+    if (editingTransactionId === null) {
+        addTransaction(transaction)
+    } else {
+        editTransaction()
+    }
+
     updateDashboard()
     filterSortTransactionList()
     form.reset()
