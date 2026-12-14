@@ -36,11 +36,14 @@ function editTransaction(id, updates) {
     // find transaction
     const selectedTransaction = transactions.find(item => item.id === id)
 
-    // update selected transaction - Object.assign replaces selectedTransaction.notes, etc
-    Object.assign(selectedTransaction, updates)
+    if (selectedTransaction) {
+        // update selected transaction - Object.assign replaces selectedTransaction.notes, etc
+        Object.assign(selectedTransaction, updates)
+        saveTransactions()
+        return true
+    } 
 
-    saveTransactions()
-
+    return false
 }
 
 // editTransaction(1, {amount: 11.99, notes: "one stop shop groceries"})
@@ -368,4 +371,3 @@ form.addEventListener("submit", function(e) {
     loadTransactions()
     updateDashboard()
     filterSortTransactionList()
-
