@@ -40,11 +40,21 @@ function editTransaction(id, updates) {
     Object.assign(selectedTransaction, updates)
 
     saveTransactions()
+
 }
 
 // editTransaction(1, {amount: 11.99, notes: "one stop shop groceries"})
 
 console.log(transactions)
+
+// reset form after editing a transaction
+function resetTransactionForm() {
+    form.reset()
+    editingTransactionId = null
+    formHeading.textContent = "Add Transaction"
+    submitBtn.textContent = "Add Transaction"
+    cancelEditBtn.classList.add("hidden")
+}
 
 // delete a transaction
 function deleteTransaction(id) {
@@ -206,11 +216,7 @@ function displayTransactions(transactionsToDisplay) {
 
         // cancel edit btn event listener
         cancelEditBtn.addEventListener("click", function() {
-            form.reset()
-            editingTransactionId = null
-            formHeading.textContent = "Add Transaction"
-            submitBtn.textContent = "Add Transaction"
-            cancelEditBtn.classList.add("hidden")
+            resetTransactionForm()
         })
 
         deleteButton.addEventListener("click", function() {
@@ -355,7 +361,7 @@ form.addEventListener("submit", function(e) {
 
     updateDashboard()
     filterSortTransactionList()
-    form.reset()
+    resetTransactionForm()
 })
 
 // initialize app on page reload
