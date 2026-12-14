@@ -378,6 +378,7 @@ form.addEventListener("submit", function(e) {
     updateDashboard()
     filterSortTransactionList()
 
+
 // form inputs for later savings goals form
 const goalName = goalNameInput.value
 const targetAmount = Number(targetAmountInput.value)
@@ -430,4 +431,14 @@ function deleteSavingsGoal(id) {
     }
 
     console.log(savingsGoals)
+}
+
+function displaySavingsGoals(savingsGoalstoDisplay) {
+    const savingsGoalList = document.querySelector("#savings-goals-list")
+
+    savingsGoalList.textContent = ""
+    
+    savingsGoalstoDisplay.forEach((savingsGoal) => {
+
+    })
 }
