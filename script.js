@@ -38,6 +38,8 @@ function editTransaction(id, updates) {
 
     // update selected transaction - Object.assign replaces selectedTransaction.notes, etc
     Object.assign(selectedTransaction, updates)
+
+    saveTransactions()
 }
 
 // editTransaction(1, {amount: 11.99, notes: "one stop shop groceries"})
