@@ -328,22 +328,6 @@ cancelEditBtn.addEventListener("click", function() {
     resetTransactionForm()
 })
 
-// form inputs for later savings goals form
-const goalName = goalNameInput.value
-const targetAmount = Number(targetAmountInput.value)
-const savedAmount = Number(savedAmountInput.value)
-const createdAt = new Date().toISOString()
-const targetDate = targetDateInput.value
-
-const savingsGoal = {
-    id: nextSavingsGoalId++,
-    goalName: goalName,
-    targetAmount: targetAmount,
-    savedAmount: savedAmount,
-    createdAt: createdAt,
-    targetDate: targetDate
-}
-
 form.addEventListener("submit", function(e) {
     e.preventDefault()
     const merchant = merchantInput.value
@@ -393,3 +377,31 @@ form.addEventListener("submit", function(e) {
     loadTransactions()
     updateDashboard()
     filterSortTransactionList()
+
+// form inputs for later savings goals form
+const goalName = goalNameInput.value
+const targetAmount = Number(targetAmountInput.value)
+const savedAmount = Number(savedAmountInput.value)
+const createdAt = new Date().toISOString()
+const targetDate = targetDateInput.value
+
+const savingsGoal = {
+    id: nextSavingsGoalId++,
+    goalName: goalName,
+    targetAmount: targetAmount,
+    savedAmount: savedAmount,
+    createdAt: createdAt,
+    targetDate: targetDate
+}
+
+// add a savings goal
+function addSavingsGoal(savingsGoal) {
+    const exists = savingsGoals.some(item => item.id === savingsGoal.id)
+
+    if (!exists) {
+        savingsGoals.push(savingsGoal)
+        return true
+    }
+
+    return false
+}
