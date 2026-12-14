@@ -337,7 +337,7 @@ form.addEventListener("submit", function(e) {
             id: nextTransactionId++,
             ...transaction
         }
-        addTransaction(transaction)
+        addTransaction(updatedTransaction)
     } else {
         editTransaction(editingTransactionId, transaction)
     }
