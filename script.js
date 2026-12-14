@@ -407,17 +407,20 @@ function addSavingsGoal(savingsGoal) {
 }
 
 // edit a savings goal
-function editSavingsGoal() {
+function editSavingsGoal(id) {
 
 }
 
 // delete a savings goal
-function deleteSavingsGoal() {
+function deleteSavingsGoal(id) {
     const existingId = savingsGoals.some(item => item.id === id)
 
     if (existingId) {
-        savingsGoals.filter(item => item.id !== id)
+        savingsGoals = savingsGoals.filter(item => item.id !== id)
+        console.log(`Savings goal ${id} deleted.`)
     } else {
-        console.log("Savings goal ${id} is deleted")
+        console.log(`Savings goal doesn't exist.`)
     }
+
+    console.log(savingsGoals)
 }
