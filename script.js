@@ -214,11 +214,6 @@ function displayTransactions(transactionsToDisplay) {
 
         })
 
-        // cancel edit btn event listener
-        cancelEditBtn.addEventListener("click", function() {
-            resetTransactionForm()
-        })
-
         deleteButton.addEventListener("click", function() {
             deleteTransaction(transaction.id)
             filterSortTransactionList()
@@ -318,6 +313,11 @@ const expenseRadioBtn = document.querySelector('input[name="type"][value="expens
 const formHeading = document.querySelector("#form-heading")
 const submitBtn = document.querySelector("#submit-btn")
 const cancelEditBtn = document.querySelector("#cancel-edit-btn")
+
+// cancel edit btn event listener
+cancelEditBtn.addEventListener("click", function() {
+    resetTransactionForm()
+})
 
 form.addEventListener("submit", function(e) {
     e.preventDefault()
