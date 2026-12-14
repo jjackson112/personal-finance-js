@@ -8,7 +8,7 @@ let savingsGoals = []
 let nextTransactionId = 1
 
 // create another unique ID counter for savings goals
-let nextSavingsGoalsId = 1
+let nextSavingsGoalId = 1
 
 // track editing state - null for creating a new transaction
 let editingTransactionId = null
@@ -332,11 +332,16 @@ cancelEditBtn.addEventListener("click", function() {
 const goalName = goalNameInput.value
 const targetAmount = Number(targetAmountInput.value)
 const savedAmount = Number(savedAmountInput.value)
+const createdAt = new Date().toISOString()
+const targetDate = targetDateInput.value
 
 const savingsGoal = {
+    id: nextSavingsGoalId++,
     goalName: goalName,
     targetAmount: targetAmount,
-    savedAmount: savedAmount
+    savedAmount: savedAmount,
+    createdAt: createdAt,
+    targetDate: targetDate
 }
 
 form.addEventListener("submit", function(e) {
