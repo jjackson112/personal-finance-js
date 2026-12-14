@@ -192,6 +192,12 @@ function displayTransactions(transactionsToDisplay) {
             notesInput.value = transaction.notes
             tagInput.value = transaction.tag
 
+            if (transaction.type === "income") {
+                incomeRadioBtn.checked = true
+            } else {
+                expenseRadioBtn.checked = true
+            }
+
             formHeading.textContent = "Edit Transaction"
             submitBtn.textContent = "Save Transaction"
             cancelEditBtn.classList.remove("hidden")
@@ -299,6 +305,9 @@ const categoryInput = document.querySelector("#category-dropdown")
 const accountInput = document.querySelector("#account-dropdown")
 const notesInput = document.querySelector("#notes")
 const tagInput = document.querySelector("#tag")
+
+const incomeRadioBtn = document.querySelector('input[name="type"][value="income"]')
+const expenseRadioBtn = document.querySelector('input[name="type"][value="expense"]')
 
 const formHeading = document.querySelector("#form-heading")
 const submitBtn = document.querySelector("#submit-btn")
