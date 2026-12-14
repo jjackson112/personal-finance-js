@@ -408,9 +408,14 @@ function addSavingsGoal(savingsGoal) {
 
 // edit a savings goal
 function editSavingsGoal(id, updates) {
-    const selectedGoal = savingsGoals.find(item => item.id === savingsGoal.id)
+    const selectedGoal = savingsGoals.find(item => item.id === id)
 
-    Object.assign(selectedGoal, updates)
+    if (selectedGoal) {
+        Object.assign(selectedGoal, updates)
+        return true
+    }
+
+    return false
 }
 
 // delete a savings goal
