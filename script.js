@@ -332,9 +332,14 @@ form.addEventListener("submit", function(e) {
     // console.log(nextTransactionId)
 
     if (editingTransactionId === null) {
+        // create a new object with a new ID with nextTransaction++
+        const updatedTransaction = {
+            id: nextTransactionId++,
+            ...transaction
+        }
         addTransaction(transaction)
     } else {
-        editTransaction()
+        editTransaction(editingTransactionId, transaction)
     }
 
     updateDashboard()
