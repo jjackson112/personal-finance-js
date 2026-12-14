@@ -405,3 +405,19 @@ function addSavingsGoal(savingsGoal) {
 
     return false
 }
+
+// edit a savings goal
+function editSavingsGoal() {
+
+}
+
+// delete a savings goal
+function deleteSavingsGoal() {
+    const existingId = savingsGoals.some(item => item.id === id)
+
+    if (existingId) {
+        savingsGoals.filter(item => item.id !== id)
+    } else {
+        console.log("Savings goal ${id} is deleted")
+    }
+}
