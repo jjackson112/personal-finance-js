@@ -33,10 +33,52 @@
             </section>
 
             <section class="space-y-4" id="savings-goals">
-                <h2 class="text-emerald-700 font-semibold text-xl">Savings Goals</h2>
+                <div class="flex items-center justify-between" id="goals-div">
+                    <h2 class="text-emerald-700 font-semibold text-xl">Savings Goals</h2>
+                    <button
+                        class="bg-emerald-600 text-white font-medium py-2 px-4 rounded-full"
+                        id="add-goal-btn"
+                        type="button"
+                    >
+                        Add Savings Goal
+                    </button>
+                </div>
+
+                <form class="flex flex-col bg-white p-6 gap-3 hidden" id="goal-form">
+                    <label class="text-gray-500 font-medium" for="goal-name">Goal Name</label>
+                    <input
+                        class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        id="goal-name"
+                        type="text"
+                        placeholder="Emergency Fund"
+                    >
+
+                    <label class="text-gray-500 font-medium" for="target-amount">Target Amount</label>
+                    <input
+                        class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        id="target-amount"
+                        type="number"
+                        placeholder="5000"
+                    >
+
+                    <label class="text-gray-500 font-medium" for="saved-amount">Saved Amount</label>
+                    <input
+                        class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        id="saved-amount"
+                        type="number"
+                        placeholder="500"
+                    >
+                    
+                    <label class="text-gray-500 font-medium" for="target-date">Date</label>
+                        <input
+                            class="border border-gray-300 rounded-lg px-3 py-2"
+                            id="target-date"
+                            type="date"
+                            required
+                        >
+                </form>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="savings-goals-list"></div>
-
             </section>
 
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mt-8">

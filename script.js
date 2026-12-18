@@ -418,6 +418,7 @@ function deleteSavingsGoal(id) {
 }
 
 // form inputs for later savings goals form
+const goalForm = document.querySelector("#goal-form")
 //const goalName = goalNameInput.value
 //const targetAmount = Number(targetAmountInput.value)
 //const savedAmount = Number(savedAmountInput.value)
