@@ -470,6 +470,10 @@ addGoalBtn.addEventListener("click", function (){
     goalForm.classList.remove("hidden")
 })
 
+cancelGoalBtn.addEventListener("click", function() {
+    goalForm.classList.add("hidden")
+})
+
 // form inputs for later savings goals form
 //const goalNameInput = goalNameInput.value
 //const targetAmount = Number(targetAmountInput.value)
