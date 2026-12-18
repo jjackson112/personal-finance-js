@@ -417,23 +417,6 @@ function deleteSavingsGoal(id) {
     console.log(savingsGoals)
 }
 
-// form inputs for later savings goals form
-const goalForm = document.querySelector("#goal-form")
-//const goalName = goalNameInput.value
-//const targetAmount = Number(targetAmountInput.value)
-//const savedAmount = Number(savedAmountInput.value)
-//const createdAt = new Date().toISOString()
-//const targetDate = targetDateInput.value
-
-//const savingsGoal = {
-//    id: nextSavingsGoalId++,
-//    goalName: goalName,
-//    targetAmount: targetAmount,
-//    savedAmount: savedAmount,
-//    createdAt: createdAt,
-//    targetDate: targetDate
-//}
-
 function displaySavingsGoals(savingsGoalstoDisplay) {
     const savingsGoalList = document.querySelector("#savings-goals-list")
 
@@ -476,3 +459,29 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         )
     })
 }
+
+// submit the savings goal form
+const goalForm = document.querySelector("#goal-form")
+const addGoalBtn = document.querySelector("#add-goal-btn")
+const cancelGoalBtn = document.querySelector("#cancel-goal-btn")
+const saveGoalBtn = document.querySelector("#save-goal-btn")
+
+addGoalBtn.addEventListener("click", function (){
+    goalForm.classList.remove("hidden")
+})
+
+// form inputs for later savings goals form
+//const goalNameInput = goalNameInput.value
+//const targetAmount = Number(targetAmountInput.value)
+//const savedAmount = Number(savedAmountInput.value)
+//const createdAt = new Date().toISOString()
+//const targetDate = targetDateInput.value
+
+//const savingsGoal = {
+//    id: nextSavingsGoalId++,
+//    goalName: goalName,
+//    targetAmount: targetAmount,
+//    savedAmount: savedAmount,
+//    createdAt: createdAt,
+//    targetDate: targetDate
+//

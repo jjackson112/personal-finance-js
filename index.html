@@ -32,7 +32,7 @@
                 </div>
             </section>
 
-            <section class="space-y-4" id="savings-goals">
+            <section class="space-y-4 mt-8" id="savings-goals">
                 <div class="flex items-center justify-between" id="goals-div">
                     <h2 class="text-emerald-700 font-semibold text-xl">Savings Goals</h2>
                     <button
@@ -76,22 +76,25 @@
                         required
                     >
                     
-                    <label class="text-gray-500 font-medium" for="target-date">Date</label>
+                    <label class="text-gray-500 font-medium" for="target-date">Target Date</label>
                         <input
                             class="border border-gray-300 rounded-lg px-3 py-2"
                             id="target-date"
                             type="date"
-                            required
                         >
 
                     <button
                         class="border border-gray-300 font-medium py-2 px-4 rounded-full"
+                        id="cancel-goal-btn"
+                        type="button"
                     >
                         Cancel
                     </button>
 
                     <button
                         class="bg-emerald-600 text-white font-medium py-2 px-4 rounded-full"
+                        id="save-goal-btn"
+                        type="button"
                     >
                         Save Goal
                     </button>
