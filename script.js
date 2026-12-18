@@ -379,22 +379,6 @@ form.addEventListener("submit", function(e) {
     filterSortTransactionList()
 
 
-// form inputs for later savings goals form
-const goalName = goalNameInput.value
-const targetAmount = Number(targetAmountInput.value)
-const savedAmount = Number(savedAmountInput.value)
-const createdAt = new Date().toISOString()
-const targetDate = targetDateInput.value
-
-const savingsGoal = {
-    id: nextSavingsGoalId++,
-    goalName: goalName,
-    targetAmount: targetAmount,
-    savedAmount: savedAmount,
-    createdAt: createdAt,
-    targetDate: targetDate
-}
-
 // add a savings goal
 function addSavingsGoal(savingsGoal) {
     const exists = savingsGoals.some(item => item.id === savingsGoal.id)
@@ -433,12 +417,61 @@ function deleteSavingsGoal(id) {
     console.log(savingsGoals)
 }
 
+// form inputs for later savings goals form
+//const goalName = goalNameInput.value
+//const targetAmount = Number(targetAmountInput.value)
+//const savedAmount = Number(savedAmountInput.value)
+//const createdAt = new Date().toISOString()
+//const targetDate = targetDateInput.value
+
+//const savingsGoal = {
+//    id: nextSavingsGoalId++,
+//    goalName: goalName,
+//    targetAmount: targetAmount,
+//    savedAmount: savedAmount,
+//    createdAt: createdAt,
+//    targetDate: targetDate
+//}
+
 function displaySavingsGoals(savingsGoalstoDisplay) {
     const savingsGoalList = document.querySelector("#savings-goals-list")
 
     savingsGoalList.textContent = ""
-    
-    savingsGoalstoDisplay.forEach((savingsGoal) => {
 
+    savingsGoalstoDisplay.forEach((savingsGoal) => {
+        const singleGoal = document.createElement("div")
+        const goalName = document.createElement("h3")
+        const targetAmount = document.createElement("p")
+        const savedAmount = document.createElement("p")
+        const targetDate = document.createElement("p")
+
+        goalName.textContent = savingsGoal.goalName
+        goalName.classList.add("text-emerald-700", "font-semibold", "text-lg")
+
+        targetAmount.textContent = `Target: ${currencyFormatter.format(savingsGoal.targetAmount)}`
+
+        savedAmount.textContent = `Saved: ${currencyFormatter.format(savingsGoal.savedAmount)}`
+        savedAmount.classList.add("text-emerald-700")
+
+        targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
+
+        // append child elements to savings goal div
+        singleGoal.append(goalName, targetAmount, savedAmount, targetDate)
+
+        // append singleGoal to savingsGoalList
+        savingsGoalList.append(singleGoal)
+
+        singleGoal.classList.add(
+            "flex",
+            "flex-col",
+            "p-6",
+            "gap-2",
+            "bg-white",
+            "rounded-lg",
+            "border",
+            "border-gray-200",
+            "text-gray-700",
+            "shadow-sm"
+        )
     })
 }
