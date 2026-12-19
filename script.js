@@ -428,6 +428,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         const targetAmount = document.createElement("p")
         const savedAmount = document.createElement("p")
         const targetDate = document.createElement("p")
+        const contributionBtn = document.createElement("button")
 
         goalName.textContent = savingsGoal.goalName
         goalName.classList.add("text-emerald-700", "font-semibold", "text-lg")
@@ -439,8 +440,11 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
         targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
 
+        contributionBtn.textContent = "Add Contribution"
+        contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")
+
         // append child elements to savings goal div
-        singleGoal.append(goalName, targetAmount, savedAmount, targetDate)
+        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionBtn)
 
         // append singleGoal to savingsGoalList
         savingsGoalList.append(singleGoal)
@@ -489,7 +493,7 @@ goalForm.addEventListener("submit", function(e) {
     e.preventDefault()
 
     console.log("Goal is saved.")
-    
+
     // form inputs for later savings goals form
     const goalName = goalNameInput.value
     const targetAmount = Number(targetAmountInput.value)
