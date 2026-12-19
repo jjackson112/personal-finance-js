@@ -506,4 +506,6 @@ goalForm.addEventListener("submit", function(e) {
 
     addSavingsGoal(savingsGoal)
     displaySavingsGoals(savingsGoals)
+    goalForm.reset()
+    goalForm.classList.add("hidden")
 })
