@@ -471,35 +471,37 @@ const addGoalBtn = document.querySelector("#add-goal-btn")
 const cancelGoalBtn = document.querySelector("#cancel-goal-btn")
 const saveGoalBtn = document.querySelector("#save-goal-btn")
 
-goalForm.classList.add(
-    "flex",
-    "flex-col"
-)
-
-addGoalBtn.addEventListener("click", function (){
+addGoalBtn.addEventListener("click", function () {
     goalForm.classList.remove("hidden")
+    goalForm.classList.add("flex", "flex-col")
 })
 
 cancelGoalBtn.addEventListener("click", function() {
     goalForm.classList.add("hidden")
+    goalForm.classList.add("flex", "flex-col")
 })
 
 //saveGoalBtn.addEventListener("click", function() {
 
 //})
 
-// form inputs for later savings goals form
-const goalName= goalNameInput.value
-const targetAmount = Number(targetAmountInput.value)
-const savedAmount = Number(savedAmountInput.value)
-const createdAt = new Date().toISOString()
-const targetDate = targetDateInput.value
+goalForm.addEventListener("submit", function(e) {
+    e.preventDefault()
 
-//const savingsGoal = {
-//    id: nextSavingsGoalId++,
-//    goalName: goalName,
-//    targetAmount: targetAmount,
-//    savedAmount: savedAmount,
-//    createdAt: createdAt,
-//    targetDate: targetDate
-//
+    // form inputs for later savings goals form
+    const goalName = goalNameInput.value
+    const targetAmount = Number(targetAmountInput.value)
+    const savedAmount = Number(savedAmountInput.value)
+    const createdAt = new Date().toISOString()
+    const targetDate = targetDateInput.value
+
+    const savingsGoal = {
+        id: nextSavingsGoalId++,
+        goalName: goalName,
+        targetAmount: targetAmount,
+        savedAmount: savedAmount,
+        createdAt: createdAt,
+        targetDate: targetDate
+    }
+
+})
