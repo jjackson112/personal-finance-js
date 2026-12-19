@@ -504,4 +504,5 @@ goalForm.addEventListener("submit", function(e) {
         targetDate: targetDate
     }
 
+    addSavingsGoal(savingsGoal)
 })
