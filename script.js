@@ -488,6 +488,8 @@ cancelGoalBtn.addEventListener("click", function() {
 goalForm.addEventListener("submit", function(e) {
     e.preventDefault()
 
+    console.log("Goal is saved.")
+    
     // form inputs for later savings goals form
     const goalName = goalNameInput.value
     const targetAmount = Number(targetAmountInput.value)
