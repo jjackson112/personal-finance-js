@@ -446,6 +446,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         const saveContributionBtn = document.createElement("button")
         const cancelContributionBtn = document.createElement("button")
 
+        contributionBtn.type = "button"
         contributionBtn.textContent = "Add Contribution"
         contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")
 
@@ -453,7 +454,15 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         contributionInput.min = "0.01"
         contributionInput.step = "0.01"
         contributionInput.placeholder = "Enter amount"
-        contributionInput.required = required
+        contributionInput.required = true
+
+        saveContributionBtn.type = "submit"
+        saveContributionBtn.textContent = "Save contribution"
+        saveContributionBtn.classList.add("bg-emerald-600", "text-white", "font-medium", "py-2", "px-4", "rounded-full")
+
+        cancelContributionBtn.type = "button"
+        cancelContributionBtn.textContent = "Cancel"
+        cancelContributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")
 
         // append child elements to savings goal div
         singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionBtn)
