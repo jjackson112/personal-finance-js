@@ -449,7 +449,11 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         contributionBtn.textContent = "Add Contribution"
         contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")
 
-        
+        contributionInput.type = "number"
+        contributionInput.min = "0.01"
+        contributionInput.step = "0.01"
+        contributionInput.placeholder = "Enter amount"
+        contributionInput.required = required
 
         // append child elements to savings goal div
         singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionBtn)
