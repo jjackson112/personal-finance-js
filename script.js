@@ -478,7 +478,7 @@ addGoalBtn.addEventListener("click", function () {
 
 cancelGoalBtn.addEventListener("click", function() {
     goalForm.classList.add("hidden")
-    goalForm.classList.add("flex", "flex-col")
+    goalForm.classList.remove("flex", "flex-col")
 })
 
 //saveGoalBtn.addEventListener("click", function() {
@@ -505,4 +505,5 @@ goalForm.addEventListener("submit", function(e) {
     }
 
     addSavingsGoal(savingsGoal)
+    displaySavingsGoals(savingsGoals)
 })
