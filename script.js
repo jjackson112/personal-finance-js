@@ -442,9 +442,9 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         // contribution btn + form
         const contributionForm = document.createElement("form")
         const contributionBtn = document.createElement("button")
-        const contributionInput = document.createElement("p")
+        const contributionInput = document.createElement("input")
         const saveContributionBtn = document.createElement("button")
-        const cancelContributionAmount = document.createElement("button")
+        const cancelContributionBtn = document.createElement("button")
 
         contributionBtn.textContent = "Add Contribution"
         contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")
