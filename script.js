@@ -490,9 +490,11 @@ function createContributionForm(savingsGoal) {
     cancelContributionBtn.textContent = "Cancel"
     cancelContributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")  
     
-    contributionForm.addEventListener("submit"), function(e) {
+    contributionForm.addEventListener("submit", function(e) {
         e.preventDefault()
-    }   
+
+        console.log("Contribution goal saved")
+    })   
 
     contributionForm.classList.add("hidden")
 
@@ -524,6 +526,12 @@ cancelGoalBtn.addEventListener("click", function() {
 
 //})
 
+// hide goal form
+function hideGoalForm() {
+    goalForm.classList.add("hidden")
+    goalForm.classList.remove("flex", "flex-col")
+}
+
 goalForm.addEventListener("submit", function(e) {
     e.preventDefault()
 
@@ -548,5 +556,5 @@ goalForm.addEventListener("submit", function(e) {
     addSavingsGoal(savingsGoal)
     displaySavingsGoals(savingsGoals)
     goalForm.reset()
-    goalForm.classList.add("hidden")
+    hideGoalForm()
 })
