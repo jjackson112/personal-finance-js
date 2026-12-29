@@ -438,8 +438,11 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         savedAmount.classList.add("text-emerald-700")
 
         targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
+    })
+}
 
-        // contribution btn + form
+// contribution btn + form
+function createContributionForm(savingsGoal) {
         const contributionForm = document.createElement("form")
         const contributionBtn = document.createElement("button")
         const contributionInput = document.createElement("input")
@@ -448,41 +451,44 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
         contributionBtn.type = "button"
         contributionBtn.textContent = "Add Contribution"
-        contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")
-
+        contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")    
+        
         contributionInput.type = "number"
         contributionInput.min = "0.01"
         contributionInput.step = "0.01"
         contributionInput.placeholder = "Enter amount"
-        contributionInput.required = true
-
+        contributionInput.required = tru    
+        
         saveContributionBtn.type = "submit"
         saveContributionBtn.textContent = "Save contribution"
-        saveContributionBtn.classList.add("bg-emerald-600", "text-white", "font-medium", "py-2", "px-4", "rounded-full")
-
+        saveContributionBtn.classList.add("bg-emerald-600", "text-white", "font-medium", "py-2", "px-4", "rounded-full") 
+        
         cancelContributionBtn.type = "button"
         cancelContributionBtn.textContent = "Cancel"
-        cancelContributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")
+        cancelContributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")  
 
-        // append child elements to savings goal div
-        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionBtn)
+    contributionForm.addEventListener("submit"), function(e) {
 
-        // append singleGoal to savingsGoalList
-        savingsGoalList.append(singleGoal)
+    }   
 
-        singleGoal.classList.add(
-            "flex",
-            "flex-col",
-            "p-6",
-            "gap-2",
-            "bg-white",
-            "rounded-lg",
-            "border",
-            "border-gray-200",
-            "text-gray-700",
-            "shadow-sm"
-        )
-    })
+    // append child elements to savings goal div
+    singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionBtn, contributionForm)    
+    
+    // append singleGoal to savingsGoalList
+    savingsGoalList.append(singleGoal)
+
+    singleGoal.classList.add(
+        "flex",
+        "flex-col",
+        "p-6",
+        "gap-2",
+        "bg-white",
+        "rounded-lg",
+        "border",
+        "border-gray-200",
+        "text-gray-700",
+        "shadow-sm"
+    )
 }
 
 // submit the savings goal form
