@@ -497,6 +497,9 @@ function createContributionForm(savingsGoal) {
     contributionForm.addEventListener("submit", function(e) {
         e.preventDefault()
 
+        const contributionAmount = Number(contributionInput.value)
+        const updatedSavedAmount = savingsGoal.savedAmount + contributionAmount
+
         console.log("Contribution goal saved")
     })   
 
