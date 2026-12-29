@@ -492,6 +492,8 @@ function createContributionForm(savingsGoal) {
     }   
 
     contributionForm.classList.add("hidden")
+
+    contributionContainer.append(contributionBtn, contributionBtn)
 }
 
 // submit the savings goal form
