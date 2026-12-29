@@ -438,26 +438,29 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         savedAmount.classList.add("text-emerald-700")
 
         targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
+
+        // Create contribution interface
+        const contributionContainer = createContributionForm(savingsGoal)
+
+        singleGoal.classList.add(
+            "flex",
+            "flex-col",
+            "p-6",
+            "gap-2",
+            "bg-white",
+            "rounded-lg",
+            "border",
+            "border-gray-200",
+            "text-gray-700",
+            "shadow-sm"
+        )
+
+        // append child elements to savings goal div
+        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionContainer)  
+        
+        // append singleGoal to savingsGoalList
+        savingsGoalList.append(singleGoal)
     })
-
-    // append child elements to savings goal div
-    singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionBtn, contributionForm)    
-    
-    // append singleGoal to savingsGoalList
-    savingsGoalList.append(singleGoal)
-
-    singleGoal.classList.add(
-        "flex",
-        "flex-col",
-        "p-6",
-        "gap-2",
-        "bg-white",
-        "rounded-lg",
-        "border",
-        "border-gray-200",
-        "text-gray-700",
-        "shadow-sm"
-    )
 }
 
 // contribution btn + form
