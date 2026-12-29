@@ -500,6 +500,12 @@ function createContributionForm(savingsGoal) {
         const contributionAmount = Number(contributionInput.value)
         const updatedSavedAmount = savingsGoal.savedAmount + contributionAmount
 
+        editSavingsGoal(savingsGoal.id, {
+            savedAmount: updatedSavedAmount
+        })
+
+        displaySavingsGoals(savingsGoals)
+        
         console.log("Contribution goal saved")
     })   
 
