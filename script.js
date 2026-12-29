@@ -504,6 +504,8 @@ function createContributionForm(savingsGoal) {
 
     contributionContainer.append(contributionBtn, contributionForm)
 
+    contributionForm.append(contributionInput, saveContributionBtn, cancelContributionBtn)
+
     return contributionContainer
 }
 
