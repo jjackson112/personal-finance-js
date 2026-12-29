@@ -522,6 +522,13 @@ function createContributionForm(savingsGoal) {
     return contributionContainer
 }
 
+// calculate progress
+function findRemainingAmount(savingsGoal) {
+    const remaining = savingsGoal.targetAmount - savingsGoal.updatedSavedAmount
+
+    return remaining
+}
+
 // submit the savings goal form
 const goalForm = document.querySelector("#goal-form")
 const goalNameInput = document.querySelector("#goal-name")
@@ -542,10 +549,6 @@ cancelGoalBtn.addEventListener("click", function() {
     goalForm.classList.add("hidden")
     goalForm.classList.remove("flex", "flex-col")
 })
-
-//saveGoalBtn.addEventListener("click", function() {
-
-//})
 
 // hide goal form
 function hideGoalForm() {
