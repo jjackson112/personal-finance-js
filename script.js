@@ -490,6 +490,10 @@ function createContributionForm(savingsGoal) {
     cancelContributionBtn.textContent = "Cancel"
     cancelContributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")  
     
+    contributionBtn.addEventListener("click", function() {
+        contributionForm.classList.remove("hidden")
+    })
+
     contributionForm.addEventListener("submit", function(e) {
         e.preventDefault()
 
@@ -498,7 +502,9 @@ function createContributionForm(savingsGoal) {
 
     contributionForm.classList.add("hidden")
 
-    contributionContainer.append(contributionBtn, contributionBtn)
+    contributionContainer.append(contributionBtn, contributionForm)
+
+    return contributionContainer
 }
 
 // submit the savings goal form
