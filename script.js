@@ -505,9 +505,13 @@ function createContributionForm(savingsGoal) {
         })
 
         displaySavingsGoals(savingsGoals)
-        
-        console.log("Contribution goal saved")
+
+        console.log("Contribution goal saved", {updatedSavedAmount})
     })   
+
+    cancelContributionBtn.addEventListener("click", function() {
+        contributionForm.classList.add("hidden")
+    })
 
     contributionForm.classList.add("hidden")
 
