@@ -439,37 +439,6 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
         targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
     })
-}
-
-// contribution btn + form
-function createContributionForm(savingsGoal) {
-        const contributionForm = document.createElement("form")
-        const contributionBtn = document.createElement("button")
-        const contributionInput = document.createElement("input")
-        const saveContributionBtn = document.createElement("button")
-        const cancelContributionBtn = document.createElement("button")
-
-        contributionBtn.type = "button"
-        contributionBtn.textContent = "Add Contribution"
-        contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")    
-        
-        contributionInput.type = "number"
-        contributionInput.min = "0.01"
-        contributionInput.step = "0.01"
-        contributionInput.placeholder = "Enter amount"
-        contributionInput.required = tru    
-        
-        saveContributionBtn.type = "submit"
-        saveContributionBtn.textContent = "Save contribution"
-        saveContributionBtn.classList.add("bg-emerald-600", "text-white", "font-medium", "py-2", "px-4", "rounded-full") 
-        
-        cancelContributionBtn.type = "button"
-        cancelContributionBtn.textContent = "Cancel"
-        cancelContributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")  
-
-    contributionForm.addEventListener("submit"), function(e) {
-
-    }   
 
     // append child elements to savings goal div
     singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionBtn, contributionForm)    
@@ -489,6 +458,40 @@ function createContributionForm(savingsGoal) {
         "text-gray-700",
         "shadow-sm"
     )
+}
+
+// contribution btn + form
+function createContributionForm(savingsGoal) {
+    const contributionContainer = document.createElement("div")
+    const contributionForm = document.createElement("form")
+    const contributionBtn = document.createElement("button")
+    const contributionInput = document.createElement("input")
+    const saveContributionBtn = document.createElement("button")
+    const cancelContributionBtn = document.createElement("button")
+
+    contributionBtn.type = "button"
+    contributionBtn.textContent = "Add Contribution"
+    contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")    
+    
+    contributionInput.type = "number"
+    contributionInput.min = "0.01"
+    contributionInput.step = "0.01"
+    contributionInput.placeholder = "Enter amount"
+    contributionInput.required = true    
+    
+    saveContributionBtn.type = "submit"
+    saveContributionBtn.textContent = "Save contribution"
+    saveContributionBtn.classList.add("bg-emerald-600", "text-white", "font-medium", "py-2", "px-4", "rounded-full") 
+    
+    cancelContributionBtn.type = "button"
+    cancelContributionBtn.textContent = "Cancel"
+    cancelContributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")  
+    
+    contributionForm.addEventListener("submit"), function(e) {
+        e.preventDefault()
+    }   
+
+    contributionForm.classList.add("hidden")
 }
 
 // submit the savings goal form
