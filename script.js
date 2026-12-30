@@ -574,7 +574,9 @@ function loadGoals() {
     if (storedGoalId) {
         nextSavingsGoalId = Number(storedGoalId)
     } else if (savingsGoals.length > 0) {
-        nextSavingsGoalId
+        nextSavingsGoalId = Math.max(
+            ...savingsGoals.map(goal => goal.id)
+        )
     }
 }
 
