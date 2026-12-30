@@ -558,13 +558,13 @@ function saveGoals() {
 
     localStorage.setItem("savingsGoals", saveGoals)
 
-    localStorage.getItem("nextSavingsGoalsId", nextSavingsGoalId)
+    localStorage.setItem("nextSavingsGoalsId", nextSavingsGoalId)
 }
 
 // localStorage - retrieve savings goals data
 function loadGoals() {
     const storedGoals = localStorage.getItem("savingsGoals")
-    const storedGoalId = localStorage.get("nextSavingGoalsId")
+    const storedGoalId = localStorage.getItem("nextSavingGoalsId")
 
     if (storedGoals) {
         savingsGoals = JSON.parse(storedGoals)
