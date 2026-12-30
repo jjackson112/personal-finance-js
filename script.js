@@ -421,7 +421,7 @@ function deleteSavingsGoal(id) {
 function findRemainingAmount(savingsGoal) {
     const remaining = savingsGoal.targetAmount - savingsGoal.savedAmount
 
-    return remaining
+    return Math.max(remaining, 0)
 }
 
 function findProgressPercentage(savingsGoal) {
