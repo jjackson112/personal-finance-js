@@ -462,7 +462,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         const progressBarContainer = document.createElement("div")
         const progressBarFill = document.createElement("div")
 
-        progressBarContainer.classList.add("bg-gray-200", "w-full", "h-3", "border", "border-gray-300", "rounded-full")
+        progressBarContainer.classList.add("bg-gray-200", "w-full", "h-3", "border", "border-gray-300", "overflow-hidden", "rounded-full")
 
         progressBarFill.classList.add("bg-emerald-700", "h-full", "rounded-full")
         progressBarFill.style.width = `${Math.min(findProgressPercentage(savingsGoal), 100)}%`
