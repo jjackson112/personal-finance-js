@@ -552,13 +552,23 @@ function createContributionForm(savingsGoal) {
     return contributionContainer
 }
 
-// localStorage - save savings goals
+// localStorage - save savings goals data
 function saveGoals() {
     const serializedGoals = JSON.stringify(savingsGoals)
 
     localStorage.setItem("savingsGoals", saveGoals)
 
     localStorage.getItem("nextSavingsGoalsId", nextSavingsGoalId)
+}
+
+// localStorage - retrieve savings goals data
+function loadGoals() {
+    const storedGoals = localStorage.getItem("savingsGoals")
+    const storedGoalId = localStorage.get("nextSavingGoalsId")
+
+    if (storedGoals) {
+        savingsGoals = JSON.parse(storedGoals)
+    }
 }
 
 // submit the savings goal form
