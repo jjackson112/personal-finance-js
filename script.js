@@ -385,6 +385,7 @@ function addSavingsGoal(savingsGoal) {
 
     if (!exists) {
         savingsGoals.push(savingsGoal)
+        saveGoals()
         return true
     }
 
@@ -397,6 +398,7 @@ function editSavingsGoal(id, updates) {
 
     if (selectedGoal) {
         Object.assign(selectedGoal, updates)
+        saveGoals()
         return true
     }
 
@@ -409,6 +411,7 @@ function deleteSavingsGoal(id) {
 
     if (existingId) {
         savingsGoals = savingsGoals.filter(item => item.id !== id)
+        saveGoals()
         console.log(`Savings goal ${id} deleted.`)
     } else {
         console.log(`Savings goal doesn't exist.`)
@@ -556,7 +559,7 @@ function createContributionForm(savingsGoal) {
 function saveGoals() {
     const serializedGoals = JSON.stringify(savingsGoals)
 
-    localStorage.setItem("savingsGoals", saveGoals)
+    localStorage.setItem("savingsGoals", serializedGoals)
 
     localStorage.setItem("nextSavingsGoalsId", nextSavingsGoalId)
 }
@@ -576,7 +579,7 @@ function loadGoals() {
     } else if (savingsGoals.length > 0) {
         nextSavingsGoalId = Math.max(
             ...savingsGoals.map(goal => goal.id)
-        )
+        ) + 1
     }
 }
 
@@ -633,3 +636,6 @@ goalForm.addEventListener("submit", function(e) {
     goalForm.reset()
     hideGoalForm()
 })
+
+// initialize goals on page reload
+loadGoals()
