@@ -430,17 +430,6 @@ function findProgressPercentage(savingsGoal) {
     return percentage
 }
 
-// progress bar for savings goals
-const progressBarContainer = document.createElement("div")
-const progressBarFill = document.createElement("div")
-
-progressBarContainer.classList.add("bg-gray-200", "w-full", "h-3", "border", "border-gray-300", "rounded-full")
-
-progressBarFill.classList.add("bg-emerald-700", "h-full", "rounded-full")
-progressBarFill.style.width = `${Math.min(findProgressPercentage(savingsGoal), 100)}%`
-
-progressBarContainer.append(progressBarFill)
-
 function displaySavingsGoals(savingsGoalstoDisplay) {
     const savingsGoalList = document.querySelector("#savings-goals-list")
 
@@ -468,6 +457,17 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
         remainingAmount.textContent = `Remaining: ${currencyFormatter.format(findRemainingAmount(savingsGoal))}`
         percentageProgress.textContent = `${findProgressPercentage(savingsGoal)}%`
+
+        // progress bar for savings goals
+        const progressBarContainer = document.createElement("div")
+        const progressBarFill = document.createElement("div")
+
+        progressBarContainer.classList.add("bg-gray-200", "w-full", "h-3", "border", "border-gray-300", "rounded-full")
+
+        progressBarFill.classList.add("bg-emerald-700", "h-full", "rounded-full")
+        progressBarFill.style.width = `${Math.min(findProgressPercentage(savingsGoal), 100)}%`
+
+        progressBarContainer.append(progressBarFill)
 
         // Create contribution interface
         const contributionContainer = createContributionForm(savingsGoal)
