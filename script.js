@@ -417,6 +417,19 @@ function deleteSavingsGoal(id) {
     console.log(savingsGoals)
 }
 
+// calculate progress
+function findRemainingAmount(savingsGoal) {
+    const remaining = savingsGoal.targetAmount - savingsGoal.savedAmount
+
+    return remaining
+}
+
+function findProgressPercentage(savingsGoal) {
+    const percentage = (savingsGoal.savedAmount / savingsGoal.targetAmount) * 100
+
+    return percentage
+}
+
 function displaySavingsGoals(savingsGoalstoDisplay) {
     const savingsGoalList = document.querySelector("#savings-goals-list")
 
@@ -429,6 +442,9 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         const savedAmount = document.createElement("p")
         const targetDate = document.createElement("p")
 
+        const remainingAmount = document.createElement("p")
+        const percentageProgress = document.createElement("p")
+
         goalName.textContent = savingsGoal.goalName
         goalName.classList.add("text-emerald-700", "font-semibold", "text-lg")
 
@@ -438,6 +454,9 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         savedAmount.classList.add("text-emerald-700")
 
         targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
+
+        remainingAmount.textContent = `Remaining: ${currencyFormatter.format(findRemainingAmount(savingsGoal))}`
+        percentageProgress.textContent = `${findProgressPercentage(savingsGoal).toFixed(1)}%`
 
         // Create contribution interface
         const contributionContainer = createContributionForm(savingsGoal)
@@ -520,19 +539,6 @@ function createContributionForm(savingsGoal) {
     contributionForm.append(contributionInput, saveContributionBtn, cancelContributionBtn)
 
     return contributionContainer
-}
-
-// calculate progress
-function findRemainingAmount(savingsGoal) {
-    const remaining = savingsGoal.targetAmount - savingsGoal.savedAmount
-
-    return remaining
-}
-
-function findProgressPercentage(savingsGoal) {
-    const percentage = (savingsGoal.savedAmount / savingsGoal.targetAmount) * 100
-
-    return percentage
 }
 
 // submit the savings goal form
