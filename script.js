@@ -430,6 +430,13 @@ function findProgressPercentage(savingsGoal) {
     return percentage
 }
 
+// progress bar for savings goals
+const progressBarContainer = document.createElement("div")
+const progressBarFill = document.createElement("div")
+
+progressBarContainer.classList.add("bg-gray-200", "border", "border-gray-300", "rounded-full")
+progressBarFill.classList.add("bg-emerald-700", "rounded-full")
+
 function displaySavingsGoals(savingsGoalstoDisplay) {
     const savingsGoalList = document.querySelector("#savings-goals-list")
 
@@ -456,7 +463,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
 
         remainingAmount.textContent = `Remaining: ${currencyFormatter.format(findRemainingAmount(savingsGoal))}`
-        percentageProgress.textContent = `${findProgressPercentage(savingsGoal).toFixed(1)}%`
+        percentageProgress.textContent = `${findProgressPercentage(savingsGoal)}%`
 
         // Create contribution interface
         const contributionContainer = createContributionForm(savingsGoal)
@@ -475,7 +482,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         )
 
         // append child elements to savings goal div
-        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionContainer)  
+        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionContainer, remainingAmount, percentageProgress)  
         
         // append singleGoal to savingsGoalList
         savingsGoalList.append(singleGoal)
