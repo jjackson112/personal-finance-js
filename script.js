@@ -569,6 +569,13 @@ function loadGoals() {
     if (storedGoals) {
         savingsGoals = JSON.parse(storedGoals)
     }
+
+    // restore ID counter
+    if (storedGoalId) {
+        nextSavingsGoalId = Number(storedGoalId)
+    } else if (savingsGoals.length > 0) {
+        nextSavingsGoalId
+    }
 }
 
 // submit the savings goal form
