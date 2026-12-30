@@ -434,8 +434,8 @@ function findProgressPercentage(savingsGoal) {
 const progressBarContainer = document.createElement("div")
 const progressBarFill = document.createElement("div")
 
-progressBarContainer.classList.add("bg-gray-200", "border", "border-gray-300", "rounded-full")
-progressBarFill.classList.add("bg-emerald-700", "rounded-full")
+progressBarContainer.classList.add("bg-gray-200", "w-full", "h-3", "border", "border-gray-300", "rounded-full")
+progressBarFill.classList.add("bg-emerald-700", "h-full", "rounded-full")
 
 function displaySavingsGoals(savingsGoalstoDisplay) {
     const savingsGoalList = document.querySelector("#savings-goals-list")
