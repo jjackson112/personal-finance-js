@@ -456,7 +456,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
 
         remainingAmount.textContent = `Remaining: ${currencyFormatter.format(findRemainingAmount(savingsGoal))}`
-        percentageProgress.textContent = `${findProgressPercentage(savingsGoal)}%`
+        percentageProgress.textContent = `${findProgressPercentage(savingsGoal).toFixed(1)}%`
 
         // progress bar for savings goals
         const progressBarContainer = document.createElement("div")
@@ -550,6 +550,13 @@ function createContributionForm(savingsGoal) {
     contributionForm.append(contributionInput, saveContributionBtn, cancelContributionBtn)
 
     return contributionContainer
+}
+
+// localStorage - save savings goals
+function saveGoals() {
+    const serializedGoals = JSON.stringify(savingsGoals)
+
+    localStorage.setItem("savingsGoals", saveGoals)
 }
 
 // submit the savings goal form
