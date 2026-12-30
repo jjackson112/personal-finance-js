@@ -567,7 +567,7 @@ function saveGoals() {
 // localStorage - retrieve savings goals data
 function loadGoals() {
     const storedGoals = localStorage.getItem("savingsGoals")
-    const storedGoalId = localStorage.getItem("nextSavingGoalId")
+    const storedGoalId = localStorage.getItem("nextSavingsGoalId")
 
     if (storedGoals) {
         savingsGoals = JSON.parse(storedGoals)
@@ -639,3 +639,4 @@ goalForm.addEventListener("submit", function(e) {
 
 // initialize goals on page reload
     loadGoals()
+    displaySavingsGoals(savingsGoals)
