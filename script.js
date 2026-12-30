@@ -435,8 +435,11 @@ const progressBarContainer = document.createElement("div")
 const progressBarFill = document.createElement("div")
 
 progressBarContainer.classList.add("bg-gray-200", "w-full", "h-3", "border", "border-gray-300", "rounded-full")
+
 progressBarFill.classList.add("bg-emerald-700", "h-full", "rounded-full")
-progressBarFill.style.width = `${findProgressPercentage(savingsGoal)}`
+progressBarFill.style.width = `${Math.min(findProgressPercentage(savingsGoal), 100)}%`
+
+progressBarContainer.append(progressBarFill)
 
 function displaySavingsGoals(savingsGoalstoDisplay) {
     const savingsGoalList = document.querySelector("#savings-goals-list")
@@ -483,7 +486,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         )
 
         // append child elements to savings goal div
-        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionContainer, remainingAmount, percentageProgress)  
+        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionContainer, remainingAmount, percentageProgress, progressBarContainer)  
         
         // append singleGoal to savingsGoalList
         savingsGoalList.append(singleGoal)
