@@ -561,13 +561,13 @@ function saveGoals() {
 
     localStorage.setItem("savingsGoals", serializedGoals)
 
-    localStorage.setItem("nextSavingsGoalsId", nextSavingsGoalId)
+    localStorage.setItem("nextSavingsGoalId", nextSavingsGoalId)
 }
 
 // localStorage - retrieve savings goals data
 function loadGoals() {
     const storedGoals = localStorage.getItem("savingsGoals")
-    const storedGoalId = localStorage.getItem("nextSavingGoalsId")
+    const storedGoalId = localStorage.getItem("nextSavingGoalId")
 
     if (storedGoals) {
         savingsGoals = JSON.parse(storedGoals)
@@ -638,4 +638,4 @@ goalForm.addEventListener("submit", function(e) {
 })
 
 // initialize goals on page reload
-loadGoals()
+    loadGoals()
