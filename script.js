@@ -557,6 +557,8 @@ function saveGoals() {
     const serializedGoals = JSON.stringify(savingsGoals)
 
     localStorage.setItem("savingsGoals", saveGoals)
+
+    localStorage.getItem("nextSavingsGoalsId", nextSavingsGoalId)
 }
 
 // submit the savings goal form
