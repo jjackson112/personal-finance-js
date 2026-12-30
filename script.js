@@ -524,9 +524,15 @@ function createContributionForm(savingsGoal) {
 
 // calculate progress
 function findRemainingAmount(savingsGoal) {
-    const remaining = savingsGoal.targetAmount - savingsGoal.updatedSavedAmount
+    const remaining = savingsGoal.targetAmount - savingsGoal.savedAmount
 
     return remaining
+}
+
+function findProgressPercentage(savingsGoal) {
+    const percentage = (savingsGoal.savedAmount / savingsGoal.targetAmount) * 100
+
+    return percentage
 }
 
 // submit the savings goal form
