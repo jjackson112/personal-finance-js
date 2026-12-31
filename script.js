@@ -546,7 +546,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         )
 
         // append child elements to savings goal div
-        singleGoal.append(goalHeader, amountRow, targetDate, contributionContainer, remainingRow, progressBarContainer)  
+        singleGoal.append(goalHeader, amountRow, progressBarContainer, remainingRow, targetDate, contributionContainer)  
         
         // append singleGoal to savingsGoalList
         savingsGoalList.append(singleGoal)
