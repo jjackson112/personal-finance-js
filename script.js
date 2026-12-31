@@ -10,8 +10,9 @@ let nextTransactionId = 1
 // create another unique ID counter for savings goals
 let nextSavingsGoalId = 1
 
-// track editing state - null for creating a new transaction
+// track editing state - null for creating a new transaction + savings goals
 let editingTransactionId = null
+let editingSavingsGoalId = null
 
 // currency format - object, not a function
 const currencyFormatter = new Intl.NumberFormat("en-US", {
@@ -492,9 +493,15 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
         progressBarContainer.append(progressBarFill)
 
-        // event listeners
         editGoalBtn.addEventListener("click", function() {
-        
+            editingSavingsGoalId = savingsGoal.id
+            
+            goalNameInput.value = savingsGoal.goalName
+            targetAmountInput.value = savingsGoal.targetAmount
+            savedAmountInput.value = savingsGoal.savedAmount
+            targetDateInput.value = savingsGoal.targetDate
+
+            saveGoalBtn.textContent = "Save changes"
         })
 
         deleteGoalBtn.addEventListener("click", function() {
