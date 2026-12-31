@@ -464,7 +464,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         editGoalBtn.type = "button"
         editGoalBtn.innerHTML = `<i data-lucide="pen"></i>`
         editGoalBtn.setAttribute("aria-label", "Edit savings goal")
-        editGoalBtn.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
+        editGoalBtn.classList.add("text-gray-500", "hover:text-emerald-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-emerald-50")
 
         deleteGoalBtn.type = "button"
         deleteGoalBtn.innerHTML = `<i data-lucide="trash-2"></i>`
@@ -513,9 +513,9 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         
         // append singleGoal to savingsGoalList
         savingsGoalList.append(singleGoal)
-
-        lucide.createIcons()
     })
+
+    lucide.createIcons()
 }
 
 // contribution btn + form
