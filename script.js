@@ -564,15 +564,20 @@ function createContributionForm(savingsGoal) {
     const saveContributionBtn = document.createElement("button")
     const cancelContributionBtn = document.createElement("button")
 
+    contributionContainer.classList.add("mt-3", "pt-4", "border-t", "border-gray-200")
+
+    contributionForm.classList.add("hidden", "mt-4", "space-y-3")
+    
     contributionBtn.type = "button"
     contributionBtn.textContent = "Add Contribution"
-    contributionBtn.classList.add("border", "border-gray-300", "font-medium", "py-2", "px-4", "rounded-full")    
+    contributionBtn.classList.add("w-full", "border", "border-emerald-700", "text-emerald-700", "font-medium", "py-2", "px-4", "rounded-full", "hover:bg-emerald-50", "cursor-pointer")    
     
     contributionInput.type = "number"
     contributionInput.min = "0.01"
     contributionInput.step = "0.01"
     contributionInput.placeholder = "Enter amount"
-    contributionInput.required = true    
+    contributionInput.required = true  
+    contributionInput.classList.add("w-full", "border", "border-gray-300", "rounded-full", "p-2")  
     
     saveContributionBtn.type = "submit"
     saveContributionBtn.textContent = "Save contribution"
@@ -602,6 +607,7 @@ function createContributionForm(savingsGoal) {
     })   
 
     cancelContributionBtn.addEventListener("click", function() {
+        contributionForm.reset()
         contributionForm.classList.add("hidden")
     })
 
@@ -702,7 +708,7 @@ goalForm.addEventListener("submit", function(e) {
 
     addSavingsGoal(savingsGoal)
     displaySavingsGoals(savingsGoals)
-    goalForm.reset()
+    resetGoalForm()
     hideGoalForm()
 })
 
