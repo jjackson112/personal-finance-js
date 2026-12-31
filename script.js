@@ -561,13 +561,14 @@ function createContributionForm(savingsGoal) {
     const contributionForm = document.createElement("form")
     const contributionBtn = document.createElement("button")
     const contributionInput = document.createElement("input")
+    const contributionBtnActions = document.createElement("div")
     const saveContributionBtn = document.createElement("button")
     const cancelContributionBtn = document.createElement("button")
 
     contributionContainer.classList.add("mt-3", "pt-4", "border-t", "border-gray-200")
 
     contributionForm.classList.add("hidden", "mt-4", "space-y-3")
-    
+
     contributionBtn.type = "button"
     contributionBtn.textContent = "Add Contribution"
     contributionBtn.classList.add("w-full", "border", "border-emerald-700", "text-emerald-700", "font-medium", "py-2", "px-4", "rounded-full", "hover:bg-emerald-50", "cursor-pointer")    
@@ -579,6 +580,7 @@ function createContributionForm(savingsGoal) {
     contributionInput.required = true  
     contributionInput.classList.add("w-full", "border", "border-gray-300", "rounded-full", "p-2")  
     
+    contributionBtnActions.classList.add("flex", "gap-3", "flex-wrap")
     saveContributionBtn.type = "submit"
     saveContributionBtn.textContent = "Save contribution"
     saveContributionBtn.classList.add("bg-emerald-600", "text-white", "font-medium", "py-2", "px-4", "rounded-full") 
@@ -614,8 +616,8 @@ function createContributionForm(savingsGoal) {
     contributionForm.classList.add("hidden")
 
     contributionContainer.append(contributionBtn, contributionForm)
-
-    contributionForm.append(contributionInput, saveContributionBtn, cancelContributionBtn)
+    contributionBtnActions.append(saveContributionBtn, cancelContributionBtn)
+    contributionForm.append(contributionInput, contributionBtnActions)
 
     return contributionContainer
 }
