@@ -406,6 +406,14 @@ function editSavingsGoal(id, updates) {
     return false
 }
 
+// reset form after editing a savings goal
+function resetGoalForm() {
+    goalForm.reset()
+    editingSavingsGoalId = null
+    saveGoalBtn.textContent = "Save goal"
+    hideGoalForm()
+}
+
 // delete a savings goal
 function deleteSavingsGoal(id) {
     const existingId = savingsGoals.some(item => item.id === id)
@@ -662,12 +670,22 @@ goalForm.addEventListener("submit", function(e) {
     const targetDate = targetDateInput.value
 
     const savingsGoal = {
-        id: nextSavingsGoalId++,
         goalName: goalName,
         targetAmount: targetAmount,
         savedAmount: savedAmount,
         createdAt: createdAt,
         targetDate: targetDate
+    }
+
+    // create a new object with a new ID with nextSavingsGoalId++
+    if (editingSavingsGoalId === null) {
+        const updatedGoal = {
+            id: nextSavingsGoalId++,
+            ...savingsGoal
+        }
+        addSavingsGoal(updatedGoal)
+    } else {
+        editSavingsGoal(editingSavingsGoalId, savingsGoal)
     }
 
     addSavingsGoal(savingsGoal)
