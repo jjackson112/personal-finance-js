@@ -411,7 +411,8 @@ function resetGoalForm() {
     goalForm.reset()
     editingSavingsGoalId = null
     saveGoalBtn.textContent = "Save goal"
-    hideGoalForm()
+    goalForm.classList.add("hidden")
+    goalForm.classList.remove("flex", "flex-col")
 }
 
 // delete a savings goal
@@ -504,11 +505,11 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         
         remainingRow.classList.add("flex", "items-center", "justify-between")
         remainingRow.append(remainingAmount, percentageProgress)
-        remainingAmount.textContent = `${currencyFormatter.format(findRemainingAmount(savingsGoal))}`
+        remainingAmount.textContent = `${currencyFormatter.format(findRemainingAmount(savingsGoal))} remaining`
         remainingAmount.classList.add("text-gray-500", "text-sm")
         percentageProgress.textContent = `${findProgressPercentage(savingsGoal).toFixed(1)}%`
         percentageProgress.classList.add("text-emerald-700", "text-sm", "font-medium")
-        targetDate.textContent = `${savingsGoal.targetDate}`
+        targetDate.textContent = savingsGoal.targetDate
 
         editGoalBtn.addEventListener("click", function() {
             editingSavingsGoalId = savingsGoal.id
@@ -671,12 +672,6 @@ cancelGoalBtn.addEventListener("click", function() {
     goalForm.classList.remove("flex", "flex-col")
 })
 
-// hide goal form
-function hideGoalForm() {
-    goalForm.classList.add("hidden")
-    goalForm.classList.remove("flex", "flex-col")
-}
-
 goalForm.addEventListener("submit", function(e) {
     e.preventDefault()
 
@@ -711,7 +706,6 @@ goalForm.addEventListener("submit", function(e) {
     addSavingsGoal(savingsGoal)
     displaySavingsGoals(savingsGoals)
     resetGoalForm()
-    hideGoalForm()
 })
 
 // initialize goals on page reload
