@@ -455,10 +455,13 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         const editGoalBtn = document.createElement("button")
         const deleteGoalBtn = document.createElement("button")
 
+        const amountRow = document.createElement("div")
         const targetAmount = document.createElement("p")
         const savedAmount = document.createElement("p")
+
         const targetDate = document.createElement("p")
 
+        const remainingRow = document.createElement("div")
         const remainingAmount = document.createElement("p")
         const percentageProgress = document.createElement("p")
 
@@ -480,16 +483,14 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         deleteGoalBtn.setAttribute("aria-label", "Delete savings goal")
         deleteGoalBtn.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
 
-        targetAmount.textContent = `Target: ${currencyFormatter.format(savingsGoal.targetAmount)}`
+        amountRow.classList.add("flex", "items-baseline", "gap-2", "flex-wrap")
+        amountRow.append(savedAmount, targetAmount)
 
-        savedAmount.textContent = `Saved: ${currencyFormatter.format(savingsGoal.savedAmount)}`
-        savedAmount.classList.add("text-emerald-700")
-
-        targetDate.textContent = `Target Date: ${savingsGoal.targetDate}`
-
-        remainingAmount.textContent = `Remaining: ${currencyFormatter.format(findRemainingAmount(savingsGoal))}`
-        percentageProgress.textContent = `${findProgressPercentage(savingsGoal).toFixed(1)}%`
-
+        savedAmount.textContent = `${currencyFormatter.format(savingsGoal.savedAmount)}`
+        savedAmount.classList.add("text-emerald-700", "font-semibold", "text-2xl")
+        targetAmount.classList.add("text-gray-500", "text-sm")
+        targetAmount.textContent = `of ${currencyFormatter.format(savingsGoal.targetAmount)}`
+        
         // progress bar for savings goals
         const progressBarContainer = document.createElement("div")
         const progressBarFill = document.createElement("div")
@@ -500,6 +501,14 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         progressBarFill.style.width = `${Math.min(findProgressPercentage(savingsGoal), 100)}%`
 
         progressBarContainer.append(progressBarFill)
+        
+        remainingRow.classList.add("flex", "items-center", "justify-between")
+        remainingRow.append(remainingAmount, percentageProgress)
+        remainingAmount.textContent = `${currencyFormatter.format(findRemainingAmount(savingsGoal))}`
+        remainingAmount.classList.add("text-gray-500", "text-sm")
+        percentageProgress.textContent = `${findProgressPercentage(savingsGoal).toFixed(1)}%`
+        percentageProgress.classList.add("text-emerald-700", "text-sm", "font-medium")
+        targetDate.textContent = `${savingsGoal.targetDate}`
 
         editGoalBtn.addEventListener("click", function() {
             editingSavingsGoalId = savingsGoal.id
@@ -537,7 +546,7 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         )
 
         // append child elements to savings goal div
-        singleGoal.append(goalHeader, targetAmount, savedAmount, targetDate, contributionContainer, remainingAmount, percentageProgress, progressBarContainer)  
+        singleGoal.append(goalHeader, amountRow, targetDate, contributionContainer, remainingRow, progressBarContainer)  
         
         // append singleGoal to savingsGoalList
         savingsGoalList.append(singleGoal)
