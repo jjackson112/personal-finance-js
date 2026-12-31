@@ -492,6 +492,16 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
         progressBarContainer.append(progressBarFill)
 
+        // event listeners
+        editGoalBtn.addEventListener("click", function() {
+        
+        })
+
+        deleteGoalBtn.addEventListener("click", function() {
+            deleteSavingsGoal(savingsGoal.id)
+            displaySavingsGoals(savingsGoals)
+        })
+
         // Create contribution interface
         const contributionContainer = createContributionForm(savingsGoal)
 
