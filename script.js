@@ -440,6 +440,8 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
     savingsGoalstoDisplay.forEach((savingsGoal) => {
         const singleGoal = document.createElement("div")
+        const goalHeader = document.createElement("div")
+        const goalActions = document.createElement("div")
         const goalName = document.createElement("h3")
         const editGoalBtn = document.createElement("button")
         const deleteGoalBtn = document.createElement("button")
@@ -451,8 +453,13 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         const remainingAmount = document.createElement("p")
         const percentageProgress = document.createElement("p")
 
+        goalHeader.classList.add("flex", "items-center", "justify-between")
+        goalActions.classList.add("flex", "items-center", "gap-1")
+
         goalName.textContent = savingsGoal.goalName
         goalName.classList.add("text-emerald-700", "font-semibold", "text-lg")
+        goalActions.append(editGoalBtn, deleteGoalBtn)
+        goalHeader.append(goalName, goalActions)
 
         editGoalBtn.type = "button"
         editGoalBtn.innerHTML = `<i data-lucide="pen"></i>`
@@ -502,10 +509,12 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         )
 
         // append child elements to savings goal div
-        singleGoal.append(goalName, targetAmount, savedAmount, targetDate, contributionContainer, remainingAmount, percentageProgress, progressBarContainer)  
+        singleGoal.append(goalHeader, targetAmount, savedAmount, targetDate, contributionContainer, remainingAmount, percentageProgress, progressBarContainer)  
         
         // append singleGoal to savingsGoalList
         savingsGoalList.append(singleGoal)
+
+        lucide.createIcons()
     })
 }
 
