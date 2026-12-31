@@ -509,6 +509,9 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
             savedAmountInput.value = savingsGoal.savedAmount
             targetDateInput.value = savingsGoal.targetDate
 
+            goalForm.classList.remove("hidden")
+            goalForm.classList.add("flex", "flex-col")
+
             saveGoalBtn.textContent = "Save changes"
         })
 
