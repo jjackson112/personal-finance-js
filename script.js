@@ -441,6 +441,9 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
     savingsGoalstoDisplay.forEach((savingsGoal) => {
         const singleGoal = document.createElement("div")
         const goalName = document.createElement("h3")
+        const editGoalBtn = document.createElement("button")
+        const deleteGoalBtn = document.createElement("button")
+
         const targetAmount = document.createElement("p")
         const savedAmount = document.createElement("p")
         const targetDate = document.createElement("p")
@@ -450,6 +453,16 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
 
         goalName.textContent = savingsGoal.goalName
         goalName.classList.add("text-emerald-700", "font-semibold", "text-lg")
+
+        editGoalBtn.type = "button"
+        editGoalBtn.innerHTML = `<i data-lucide="pen"></i>`
+        editGoalBtn.setAttribute("aria-label", "Edit savings goal")
+        editGoalBtn.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
+
+        deleteGoalBtn.type = "button"
+        deleteGoalBtn.innerHTML = `<i data-lucide="trash-2"></i>`
+        deleteGoalBtn.setAttribute("aria-label", "Delete savings goal")
+        deleteGoalBtn.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
 
         targetAmount.textContent = `Target: ${currencyFormatter.format(savingsGoal.targetAmount)}`
 
