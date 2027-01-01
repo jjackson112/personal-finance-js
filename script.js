@@ -212,6 +212,7 @@ function displayTransactions(transactionsToDisplay) {
         transactionDate.classList.add("text-sm", "text-gray-500")
 
         transactionAmount.textContent = formatTransactionAmount(transaction)
+        transactionAmount.classList.add("font-semibold", "text-lg", "tabular-nums")
 
         transactionActions.append(editButton, deleteButton)
 
