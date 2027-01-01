@@ -200,10 +200,16 @@ function displayTransactions(transactionsToDisplay) {
         )
 
         transactionDetails.append(merchantName, transactionDate, category)
-        
+        transactionDetails.classList.add("flex", "flex-col", "gap-1", "flex-1", "min-w-0")
+
         merchantName.textContent = transaction.merchant
+        merchantName.classList.add("font-semibold", "text-gray-800", "truncate")
+
         category.textContent = transaction.category
+        category.classList.add("text-xs", "text-gray-500")
+
         transactionDate.textContent = transaction.date
+        transactionDate.classList.add("text-sm", "text-gray-500")
 
         transactionAmount.textContent = formatTransactionAmount(transaction)
 
