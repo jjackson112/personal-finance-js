@@ -222,12 +222,12 @@ function displayTransactions(transactionsToDisplay) {
         editButton.type = "button"
         editButton.innerHTML = `<i data-lucide="pen" class="w-4 h-4"></i>`
         editButton.setAttribute("aria-label", "Edit transaction")
-        editButton.classList.add("text-gray-500", "hover:text-emerald-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-emerald-50")
+        editButton.classList.add("text-gray-500", "hover:text-emerald-600", "hover:bg-emerald-50", "cursor-pointer", "p-2", "rounded-lg", "transition-colors", "duration-150")
 
         deleteButton.type = "button"
         deleteButton.innerHTML = `<i data-lucide="trash-2" class="w-4 h-4"></i>`
         deleteButton.setAttribute("aria-label", "Delete transaction")
-        deleteButton.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
+        deleteButton.classList.add("text-gray-500", "hover:text-red-600", "hover:bg-red-50", "cursor-pointer", "p-2", "rounded-lg", "transition-colors", "duration-150")
 
         editButton.addEventListener("click", function() {
             editingTransactionId = transaction.id
@@ -507,12 +507,12 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         editGoalBtn.type = "button"
         editGoalBtn.innerHTML = `<i data-lucide="pen" class="w-4 h-4"></i>`
         editGoalBtn.setAttribute("aria-label", "Edit savings goal")
-        editGoalBtn.classList.add("text-gray-500", "hover:text-emerald-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-emerald-50")
+        editGoalBtn.classList.add("text-gray-500", "hover:text-emerald-600", "hover:bg-emerald-50", "cursor-pointer", "p-2", "rounded-lg", "transition-colors", "duration-150")
 
         deleteGoalBtn.type = "button"
         deleteGoalBtn.innerHTML = `<i data-lucide="trash-2" class="w-4 h-4"></i>`
         deleteGoalBtn.setAttribute("aria-label", "Delete savings goal")
-        deleteGoalBtn.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
+        deleteGoalBtn.classList.add("text-gray-500", "hover:text-red-600", "hover:bg-red-50", "cursor-pointer", "p-2", "rounded-lg", "transition-colors", "duration-150")
 
         amountRow.classList.add("flex", "items-baseline", "gap-2", "flex-wrap")
         amountRow.append(savedAmount, targetAmount)
