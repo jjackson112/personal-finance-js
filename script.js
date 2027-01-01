@@ -176,10 +176,15 @@ function displayTransactions(transactionsToDisplay) {
 
     transactionsToDisplay.forEach((transaction) => {
         const singleTransaction = document.createElement("div")
+        
+        const transactionDetails = document.createElement("div")
         const merchantName = document.createElement("p")
-        const transactionAmount = document.createElement("p")
-        const category = document.createElement("p")
         const transactionDate = document.createElement("p")
+        const category = document.createElement("p")
+
+        const transactionAmount = document.createElement("p")
+
+        const transactionActions = document.createElement("div")
         const editButton = document.createElement("button")
         const deleteButton = document.createElement("button")
 
@@ -193,11 +198,16 @@ function displayTransactions(transactionsToDisplay) {
             "border-gray-200",
             "text-gray-700"
         )
+
+        transactionDetails.append(merchantName, transactionDate, category)
         
         merchantName.textContent = transaction.merchant
-        transactionAmount.textContent = formatTransactionAmount(transaction)
         category.textContent = transaction.category
         transactionDate.textContent = transaction.date
+
+        transactionAmount.textContent = formatTransactionAmount(transaction)
+
+        transactionActions.append(editButton, deleteButton)
 
         editButton.type = "button"
         editButton.innerHTML = `<i data-lucide="pen"></i>`
@@ -245,7 +255,7 @@ function displayTransactions(transactionsToDisplay) {
             transactionAmount.classList.add("text-red-600")
         }
 
-        singleTransaction.append(merchantName, transactionAmount, category, transactionDate, editButton, deleteButton)
+        singleTransaction.append(transactionDetails, transactionAmount, transactionActions)
         transactionList.append(singleTransaction)
 
         console.log(transaction)
