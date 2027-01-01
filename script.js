@@ -220,12 +220,12 @@ function displayTransactions(transactionsToDisplay) {
         transactionActions.classList.add("flex", "items-center", "gap-1")
 
         editButton.type = "button"
-        editButton.innerHTML = `<i data-lucide="pen"></i>`
+        editButton.innerHTML = `<i data-lucide="pen" class="w-4 h-4"></i>`
         editButton.setAttribute("aria-label", "Edit transaction")
         editButton.classList.add("text-gray-500", "hover:text-emerald-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-emerald-50")
 
         deleteButton.type = "button"
-        deleteButton.innerHTML = `<i data-lucide="trash-2"></i>`
+        deleteButton.innerHTML = `<i data-lucide="trash-2" class="w-4 h-4"></i>`
         deleteButton.setAttribute("aria-label", "Delete transaction")
         deleteButton.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
 
@@ -505,12 +505,12 @@ function displaySavingsGoals(savingsGoalstoDisplay) {
         goalHeader.append(goalName, goalActions)
 
         editGoalBtn.type = "button"
-        editGoalBtn.innerHTML = `<i data-lucide="pen"></i>`
+        editGoalBtn.innerHTML = `<i data-lucide="pen" class="w-4 h-4"></i>`
         editGoalBtn.setAttribute("aria-label", "Edit savings goal")
         editGoalBtn.classList.add("text-gray-500", "hover:text-emerald-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-emerald-50")
 
         deleteGoalBtn.type = "button"
-        deleteGoalBtn.innerHTML = `<i data-lucide="trash-2"></i>`
+        deleteGoalBtn.innerHTML = `<i data-lucide="trash-2" class="w-4 h-4"></i>`
         deleteGoalBtn.setAttribute("aria-label", "Delete savings goal")
         deleteGoalBtn.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
 
