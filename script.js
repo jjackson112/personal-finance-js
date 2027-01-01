@@ -181,6 +181,22 @@ function pagination() {
     const endIndex = startIndex + transactionsPerPage
 
     const paginatedTransactions = transactions.slice(startIndex, endIndex)
+
+    prevButton.addEventListener("click", function(e) {
+        e.preventDefault()
+
+        if (currentPage > 1) {
+            currentPage--
+        }
+    })
+
+    nextButton.addEventListener("click", function(e) {
+        e.preventDefault()
+        
+        if (currentPage < totalPages) {
+            currentPage++
+        }
+    })
 }   
 
 function displayTransactions(transactionsToDisplay) {
