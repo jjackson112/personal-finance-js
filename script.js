@@ -193,10 +193,12 @@ function displayTransactions(transactionsToDisplay) {
             "flex",
             "items-center",
             "justify-between",
+            "gap-4",
             "p-4",
             "border-b",
             "border-gray-200",
-            "text-gray-700"
+            "text-gray-700",
+            "hover:bg-gray-50"
         )
 
         transactionDetails.append(merchantName, transactionDate, category)
@@ -205,7 +207,7 @@ function displayTransactions(transactionsToDisplay) {
         merchantName.textContent = transaction.merchant
         merchantName.classList.add("font-semibold", "text-gray-800", "truncate")
 
-        category.textContent = transaction.category
+        category.textContent = transaction.category.charAt(0).toUpperCase() + transaction.category.slice(1)
         category.classList.add("text-xs", "text-gray-500")
 
         transactionDate.textContent = transaction.date
@@ -215,6 +217,7 @@ function displayTransactions(transactionsToDisplay) {
         transactionAmount.classList.add("font-semibold", "text-lg", "tabular-nums")
 
         transactionActions.append(editButton, deleteButton)
+        transactionActions.classList.add("flex", "items-center", "gap-1")
 
         editButton.type = "button"
         editButton.innerHTML = `<i data-lucide="pen"></i>`
