@@ -164,6 +164,14 @@ function filterSortTransactionList () {
     displayTransactions(sorted)
 }
 
+function pagination() {
+    const pagination = document.querySelectorAll("#pagination")
+    const prevButton = document.getElementById("prev")
+    const nextButton = document.getElementById("next")
+    const pageNumbers = document.getElementById("page-numbers")
+    const pageLinks = document.querySelector(".page-link")
+}
+
 function displayTransactions(transactionsToDisplay) {
     // const transactionTitle = document.querySelector("#headings h2")
     const transactionList = document.querySelector("#transaction-list")
