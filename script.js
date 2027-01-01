@@ -14,6 +14,10 @@ let nextSavingsGoalId = 1
 let editingTransactionId = null
 let editingSavingsGoalId = null
 
+// pagination state
+let currentPage = 1
+const transactionsPerPage = 6
+
 // currency format - object, not a function
 const currencyFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
