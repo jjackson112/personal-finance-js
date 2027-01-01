@@ -176,7 +176,12 @@ function pagination() {
     const pageLinks = document.querySelector(".page-link")
 
     const totalPages = Math.ceil(transactions.length / transactionsPerPage)
-}
+
+    const startIndex = (currentPage - 1) * transactionsPerPage
+    const endIndex = startIndex + transactionsPerPage
+
+    const paginatedTransactions = transactions.slice(startIndex, endIndex)
+}   
 
 function displayTransactions(transactionsToDisplay) {
     // const transactionTitle = document.querySelector("#headings h2")
