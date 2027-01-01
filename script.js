@@ -174,6 +174,8 @@ function pagination() {
     const nextButton = document.getElementById("next")
     const pageNumbers = document.getElementById("page-numbers")
     const pageLinks = document.querySelector(".page-link")
+
+    const totalPages = Math.ceil(transactions.length / transactionsPerPage)
 }
 
 function displayTransactions(transactionsToDisplay) {
