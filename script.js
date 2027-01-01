@@ -198,8 +198,16 @@ function displayTransactions(transactionsToDisplay) {
         transactionAmount.textContent = formatTransactionAmount(transaction)
         category.textContent = transaction.category
         transactionDate.textContent = transaction.date
-        editButton.textContent = "Edit"
-        deleteButton.textContent = "Delete"
+
+        editButton.type = "button"
+        editButton.innerHTML = `<i data-lucide="pen"></i>`
+        editButton.setAttribute("aria-label", "Edit transaction")
+        editButton.classList.add("text-gray-500", "hover:text-emerald-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-emerald-50")
+
+        deleteButton.type = "button"
+        deleteButton.innerHTML = `<i data-lucide="trash-2"></i>`
+        deleteButton.setAttribute("aria-label", "Delete transaction")
+        deleteButton.classList.add("text-gray-500", "hover:text-red-600", "cursor-pointer", "p-2", "rounded-lg", "hover:bg-red-50")
 
         editButton.addEventListener("click", function() {
             editingTransactionId = transaction.id
@@ -242,6 +250,8 @@ function displayTransactions(transactionsToDisplay) {
 
         console.log(transaction)
     })
+
+    lucide.createIcons()
 }
 
 // add after added transactions - even though user hasn't changed dropdown selection
