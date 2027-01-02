@@ -169,10 +169,10 @@ function filterSortTransactionList () {
 }
 
 function pagination() {
-    const pagination = document.querySelectorAll("#pagination")
-    const prevButton = document.getElementById("prev")
-    const nextButton = document.getElementById("next")
-    const pageNumbers = document.getElementById("page-numbers")
+    const pagination = document.querySelector("#pagination")
+    const prevButton = document.querySelector("#prev")
+    const nextButton = document.querySelector("#next")
+    const pageNumbers = document.createElement("button")
     const pageLinks = document.querySelector("#page-links")
 
     const totalPages = Math.ceil(transactions.length / transactionsPerPage)
@@ -181,6 +181,14 @@ function pagination() {
     const endIndex = startIndex + transactionsPerPage
 
     const paginatedTransactions = transactions.slice(startIndex, endIndex)
+    
+    pageLinks.textContent = ""
+
+    for (let i = 1; i <+ totalPages; i++) {
+        pageNumbers.type = "button"
+        pageNumbers.textContent = i
+        pageNumbers.setAttribute("aria-label", `Go to page ${i}`)
+    }
 
     prevButton.addEventListener("click", function(e) {
         e.preventDefault()
