@@ -173,7 +173,7 @@ function filterSortTransactionList () {
     const nextButton = document.querySelector("#next")
     const pageLinks = document.querySelector("#page-links")
     
-    prevButton.classList.add("")
+    //prevButton.classList.add("")
 
     prevButton.addEventListener("click", function(e) {
         e.preventDefault()
@@ -196,6 +196,8 @@ function filterSortTransactionList () {
 function pagination(transactionsToPaginate) {
     totalPages = Math.ceil(transactionsToPaginate.length / transactionsPerPage)
 
+    currentPage = Math.max(1, Math.min(currentPage, totalPages))
+    
     const startIndex = (currentPage - 1) * transactionsPerPage
     const endIndex = startIndex + transactionsPerPage
 
