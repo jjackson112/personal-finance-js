@@ -215,6 +215,8 @@ function pagination() {
             currentPage++
         }
     })
+
+    displayTransactions(paginatedTransactions)
 }   
 
 function displayTransactions(transactionsToDisplay) {
