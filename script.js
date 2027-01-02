@@ -177,7 +177,7 @@ function filterSortTransactionList () {
         e.preventDefault()
         if (currentPage > 1) {
             currentPage--
-            pagination()
+            filterSortTransactionList()
         }
     })
 
@@ -186,7 +186,7 @@ function filterSortTransactionList () {
 
         if (currentPage < totalPages) {
             currentPage++
-            pagination()
+            filterSortTransactionList()
         }
     })
 
@@ -196,7 +196,7 @@ function pagination(transactionsToPaginate) {
     const startIndex = (currentPage - 1) * transactionsPerPage
     const endIndex = startIndex + transactionsPerPage
 
-    const paginatedTransactions = transactions.slice(startIndex, endIndex)
+    const paginatedTransactions = transactionsToPaginate.slice(startIndex, endIndex)
     
     pageLinks.textContent = ""
 
@@ -213,7 +213,7 @@ function pagination(transactionsToPaginate) {
             e.preventDefault()
             
             currentPage = i
-            pagination()
+            filterSortTransactionList()
         })
     }
 
