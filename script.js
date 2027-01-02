@@ -166,7 +166,7 @@ function filterSortTransactionList () {
         sorted.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     }
 
-    displayTransactions(sorted)
+    pagination(sorted)
 }
 
     const prevButton = document.querySelector("#prev")
@@ -177,6 +177,7 @@ function filterSortTransactionList () {
         e.preventDefault()
         if (currentPage > 1) {
             currentPage--
+            pagination()
         }
     })
 
@@ -185,13 +186,12 @@ function filterSortTransactionList () {
 
         if (currentPage < totalPages) {
             currentPage++
+            pagination()
         }
     })
 
-function pagination() {
-    //const pagination = document.querySelector("#pagination")
-
-    const totalPages = Math.ceil(transactions.length / transactionsPerPage)
+function pagination(transactionsToPaginate) {
+    totalPages = Math.ceil(transactionsToPaginate.length / transactionsPerPage)
 
     const startIndex = (currentPage - 1) * transactionsPerPage
     const endIndex = startIndex + transactionsPerPage
