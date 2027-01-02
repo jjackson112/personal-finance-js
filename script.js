@@ -174,6 +174,7 @@ function filterSortTransactionList () {
     const pageLinks = document.querySelector("#page-links")
     
     prevButton.classList.add("bg-emerald-600", "text-white", "rounded-lg", "p-2")
+    prevButton.classList.toggle("opacity-50", currentPage <= 1)
 
     prevButton.addEventListener("click", function(e) {
         e.preventDefault()
@@ -184,6 +185,8 @@ function filterSortTransactionList () {
     })
 
     nextButton.classList.add("bg-emerald-600", "text-white", "rounded-lg", "p-2")
+    nextButton.classList.toggle("opacity-50", currentPage >= totalPages)
+
     nextButton.addEventListener("click", function(e) {
         e.preventDefault()
 
