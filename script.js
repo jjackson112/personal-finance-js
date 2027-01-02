@@ -183,14 +183,20 @@ function pagination() {
     
     pageLinks.textContent = ""
 
-    for (let i = 1; i <+ totalPages; i++) {
+    for (let i = 1; i <= totalPages; i++) {
         const pageNumber = document.createElement("button")
 
-        pageNumbers.type = "button"
-        pageNumbers.textContent = i
-        pageNumbers.setAttribute("aria-label", `Go to page ${i}`)
+        pageNumber.type = "button"
+        pageNumber.textContent = i
+        pageNumber.setAttribute("aria-label", `Go to page ${i}`)
 
         pageLinks.append(pageNumber)
+
+        pageNumber.addEventListener("click", function(e) {
+            e.preventDefault()
+            
+            currentPage = i
+        })
     }
 
     prevButton.addEventListener("click", function(e) {
