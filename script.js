@@ -172,9 +172,9 @@ function filterSortTransactionList () {
     const prevButton = document.querySelector("#prev")
     const nextButton = document.querySelector("#next")
     const pageLinks = document.querySelector("#page-links")
+    const paginationText = document.createElement("p")
     
     prevButton.classList.add("bg-emerald-600", "text-white", "rounded-lg", "p-2")
-    prevButton.classList.toggle("opacity-50", currentPage <= 1)
 
     prevButton.addEventListener("click", function(e) {
         e.preventDefault()
@@ -185,7 +185,6 @@ function filterSortTransactionList () {
     })
 
     nextButton.classList.add("bg-emerald-600", "text-white", "rounded-lg", "p-2")
-    nextButton.classList.toggle("opacity-50", currentPage >= totalPages)
 
     nextButton.addEventListener("click", function(e) {
         e.preventDefault()
@@ -196,10 +195,15 @@ function filterSortTransactionList () {
         }
     })
 
+    paginationText.textContent = `Showing ${transactions.slice()} 0f `
+
 function pagination(transactionsToPaginate) {
     totalPages = Math.ceil(transactionsToPaginate.length / transactionsPerPage)
 
     currentPage = Math.max(1, Math.min(currentPage, totalPages))
+    
+    prevButton.classList.toggle("opacity-50", currentPage <= 1)
+    nextButton.classList.toggle("opacity-50", currentPage >= totalPages)
 
     const startIndex = (currentPage - 1) * transactionsPerPage
     const endIndex = startIndex + transactionsPerPage
