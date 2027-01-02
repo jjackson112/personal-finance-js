@@ -17,6 +17,7 @@ let editingSavingsGoalId = null
 // pagination state
 let currentPage = 1
 const transactionsPerPage = 6
+let totalPages = 0
 
 // currency format - object, not a function
 const currencyFormatter = new Intl.NumberFormat("en-US", {
@@ -168,11 +169,27 @@ function filterSortTransactionList () {
     displayTransactions(sorted)
 }
 
-function pagination() {
-    //const pagination = document.querySelector("#pagination")
     const prevButton = document.querySelector("#prev")
     const nextButton = document.querySelector("#next")
     const pageLinks = document.querySelector("#page-links")
+    
+    prevButton.addEventListener("click", function(e) {
+        e.preventDefault()
+        if (currentPage > 1) {
+            currentPage--
+        }
+    })
+
+    nextButton.addEventListener("click", function(e) {
+        e.preventDefault()
+
+        if (currentPage < totalPages) {
+            currentPage++
+        }
+    })
+
+function pagination() {
+    //const pagination = document.querySelector("#pagination")
 
     const totalPages = Math.ceil(transactions.length / transactionsPerPage)
 
@@ -199,22 +216,6 @@ function pagination() {
             pagination()
         })
     }
-
-    prevButton.addEventListener("click", function(e) {
-        e.preventDefault()
-
-        if (currentPage > 1) {
-            currentPage--
-        }
-    })
-
-    nextButton.addEventListener("click", function(e) {
-        e.preventDefault()
-        
-        if (currentPage < totalPages) {
-            currentPage++
-        }
-    })
 
     displayTransactions(paginatedTransactions)
 }   
