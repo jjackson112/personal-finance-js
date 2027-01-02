@@ -197,7 +197,7 @@ function pagination(transactionsToPaginate) {
     totalPages = Math.ceil(transactionsToPaginate.length / transactionsPerPage)
 
     currentPage = Math.max(1, Math.min(currentPage, totalPages))
-    
+
     const startIndex = (currentPage - 1) * transactionsPerPage
     const endIndex = startIndex + transactionsPerPage
 
@@ -220,6 +220,18 @@ function pagination(transactionsToPaginate) {
             currentPage = i
             filterSortTransactionList()
         })
+
+        if (i === currentPage) {
+            pageNumber.classList.add("bg-emerald-700", "text-white")
+            pageNumber.setAttribute("aria-current", "page")
+        } else {
+            pageNumber.classList.add(
+                "border", 
+                "border-gray-200",
+                "text-gray-600",
+                "hover:bg-emerald-50"
+            )
+        }
     }
 
     displayTransactions(paginatedTransactions)
