@@ -173,7 +173,7 @@ function filterSortTransactionList () {
     const nextButton = document.querySelector("#next")
     const pageLinks = document.querySelector("#page-links")
     
-    //prevButton.classList.add("")
+    prevButton.classList.add("bg-emerald-600", "text-white", "rounded-lg", "p-2")
 
     prevButton.addEventListener("click", function(e) {
         e.preventDefault()
@@ -183,7 +183,7 @@ function filterSortTransactionList () {
         }
     })
 
-    nextButton.classList.add("bg-emerald-700")
+    nextButton.classList.add("bg-emerald-600", "text-white", "rounded-lg", "p-2")
     nextButton.addEventListener("click", function(e) {
         e.preventDefault()
 
@@ -213,6 +213,7 @@ function pagination(transactionsToPaginate) {
         pageNumber.setAttribute("aria-label", `Go to page ${i}`)
 
         pageLinks.append(pageNumber)
+        pageLinks.classList.add("flex", "items-center", "gap-2")
 
         pageNumber.addEventListener("click", function(e) {
             e.preventDefault()
@@ -222,14 +223,15 @@ function pagination(transactionsToPaginate) {
         })
 
         if (i === currentPage) {
-            pageNumber.classList.add("bg-emerald-700", "text-white")
+            pageNumber.classList.add("bg-emerald-700", "text-white", "px-3", "py-2")
             pageNumber.setAttribute("aria-current", "page")
         } else {
             pageNumber.classList.add(
                 "border", 
                 "border-gray-200",
                 "text-gray-600",
-                "hover:bg-emerald-50"
+                "hover:bg-emerald-50",
+                "hover:text-emerald-700"
             )
         }
     }
