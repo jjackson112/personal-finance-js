@@ -172,7 +172,6 @@ function pagination() {
     const pagination = document.querySelector("#pagination")
     const prevButton = document.querySelector("#prev")
     const nextButton = document.querySelector("#next")
-    const pageNumbers = document.createElement("button")
     const pageLinks = document.querySelector("#page-links")
 
     const totalPages = Math.ceil(transactions.length / transactionsPerPage)
@@ -185,9 +184,13 @@ function pagination() {
     pageLinks.textContent = ""
 
     for (let i = 1; i <+ totalPages; i++) {
+        const pageNumber = document.createElement("button")
+
         pageNumbers.type = "button"
         pageNumbers.textContent = i
         pageNumbers.setAttribute("aria-label", `Go to page ${i}`)
+
+        pageLinks.append(pageNumber)
     }
 
     prevButton.addEventListener("click", function(e) {
