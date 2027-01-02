@@ -173,6 +173,8 @@ function filterSortTransactionList () {
     const nextButton = document.querySelector("#next")
     const pageLinks = document.querySelector("#page-links")
     
+    prevButton.classList.add("")
+
     prevButton.addEventListener("click", function(e) {
         e.preventDefault()
         if (currentPage > 1) {
@@ -181,6 +183,7 @@ function filterSortTransactionList () {
         }
     })
 
+    nextButton.classList.add("bg-emerald-700")
     nextButton.addEventListener("click", function(e) {
         e.preventDefault()
 
@@ -331,8 +334,16 @@ function displayTransactions(transactionsToDisplay) {
 }
 
 // add after added transactions - even though user hasn't changed dropdown selection
-filterTransactions.addEventListener("change", filterSortTransactionList)
-sortTransactions.addEventListener("change", filterSortTransactionList)
+// reset page when changing the filter - reset currentPage to 1
+filterTransactions.addEventListener("change", function() {
+    currentPage = 1
+    filterSortTransactionList()
+})
+
+sortTransactions.addEventListener("change", function() {
+    currentPage = 1
+    filterSortTransactionList()
+})
 
 // CSS animation for summary totals - parameters are (element - HTML, newValue - number)
 function animateSummary(element, newValue) {
