@@ -169,7 +169,7 @@ function filterSortTransactionList () {
 }
 
 function pagination() {
-    const pagination = document.querySelector("#pagination")
+    //const pagination = document.querySelector("#pagination")
     const prevButton = document.querySelector("#prev")
     const nextButton = document.querySelector("#next")
     const pageLinks = document.querySelector("#page-links")
@@ -196,6 +196,7 @@ function pagination() {
             e.preventDefault()
             
             currentPage = i
+            pagination()
         })
     }
 
